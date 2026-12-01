@@ -1,455 +1,598 @@
-# Module O2 --- Constructors and Initialization
+# PART A --- MODULE O2
 
-> **Goal:** Learn how C++ objects are initialized, how constructors
-> control an object's starting state, and how to prevent accidental or
-> invalid object creation.
+# Constructors and Initialization
+
+> **Learning goal:** Learn how C++ objects receive their initial values,
+> how constructors can be reused safely, and how to prevent invalid
+> objects from being created.
+
+![Construction flow](constructor_flow.png)
 
 ## 1. What is a constructor?
 
 A **constructor** is a special member function that runs automatically
 when an object is created. Its job is to initialize the object's data
-members.
+members and establish a valid starting state.
 
 Key rules: - Its name is the same as the class name. - It has no return
-type, not even `void`. - It is usually declared `public`. - It can be
-overloaded. - It runs during object construction, not when you call an
-ordinary member function.
+type --- not even `void`. - It is usually declared `public`. -
+Constructors can be overloaded.
 
 ``` cpp
-class Employee {
+class Student {
 public:
-    Employee() {
-        // Initialization work
-    }
+    Student() { }       // constructor
 };
-
-Employee employee; // Constructor runs automatically
+Student s;              // constructor runs here
 ```
 
 ## 2. Default constructor
 
-A **default constructor** can be called without arguments. It gives an
-object a sensible starting state.
+A **default constructor** can be called without providing arguments.
 
 ``` cpp
-class Employee {
-private:
+class Student {
     int id;
 public:
-    Employee() : id(0) {}
+    Student() : id(0) { }
 };
 
-Employee first; // Calls the default constructor
+Student first;       // calls default constructor
+Student second{};    // also calls default constructor
 ```
 
-If you declare **no constructors**, the compiler can implicitly declare
-a default constructor. But if you declare a constructor yourself (for
-example, a parameterized constructor), the compiler does not also
-provide the usual implicit default constructor.
+If you declare no constructors, the compiler can implicitly provide a
+default constructor. But once you declare a constructor with parameters,
+the compiler does not automatically provide the usual no-argument
+constructor.
 
-Use a default constructor when an object should be creatable without the
-caller supplying initial values.
+``` cpp
+class Student {
+public:
+    Student(int value) { }
+};
+
+// Student s;       // error: no default constructor
+Student s{10};      // valid
+```
+
+**Remember:** If your class needs both default and custom creation,
+declare both constructors.
 
 ## 3. Parameterized constructor
 
-A **parameterized constructor** accepts arguments so an object can start
-with caller-provided values.
+A **parameterized constructor** accepts values from the caller and uses
+them to initialize the object.
 
 ``` cpp
-class Employee {
-private:
+class Student {
     int id;
+    std::string name;
 public:
-    Employee(int employeeId) : id(employeeId) {}
+    Student(int studentId, const std::string& studentName)
+        : id(studentId), name(studentName) { }
 };
 
-Employee employee(101);
+Student s{101, "Anu"};
 ```
 
-It is useful when an object needs important information at creation
-time. Validate inputs when necessary so the object cannot begin in an
-invalid state.
+This lets each object start with caller-provided data.
 
 ## 4. Constructor overloading
 
 **Constructor overloading** means defining multiple constructors in one
-class with different parameter lists. C++ chooses the matching
-constructor from the arguments used.
-
-``` cpp
-class Employee {
-public:
-    Employee();                         // No arguments
-    Employee(int id);                   // One argument
-    Employee(int id, double salary);    // Two arguments
-};
-```
-
-The parameter lists must differ. You cannot overload constructors only
-by changing a return type; constructors have no return type.
-
-## 5. Member initializer lists
-
-A **member initializer list** initializes data members directly, before
-the constructor body runs.
-
-``` cpp
-class Employee {
-private:
-    int id;
-    double salary;
-public:
-    Employee(int employeeId, double employeeSalary)
-        : id(employeeId), salary(employeeSalary) {}
-};
-```
-
-The colon (`:`) starts the initializer list. Each `member(value)`
-initializes that member.
-
-Prefer initializer lists because they initialize members directly rather
-than default-constructing and then assigning. They are required for
-`const` members, reference members, and members whose types cannot be
-default-constructed.
-
-## 6. Delegating constructors
-
-A **delegating constructor** calls another constructor of the same
-class. It lets constructors share one initialization path and avoids
-duplicated logic.
+class with different parameter lists.
 
 ``` cpp
 class Rectangle {
-private:
     double length;
     double width;
 public:
-    Rectangle(double l, double w) : length(l), width(w) {}
-    Rectangle() : Rectangle(1.0, 1.0) {}
+    Rectangle() : length(1), width(1) { }
+    Rectangle(double side) : length(side), width(side) { }
+    Rectangle(double l, double w) : length(l), width(w) { }
 };
+
+Rectangle a;          // 1 x 1
+Rectangle b{5};       // 5 x 5
+Rectangle c{5, 3};    // 5 x 3
 ```
 
-The default constructor delegates to the two-parameter constructor. The
-target constructor initializes the members. A constructor must not
-delegate to itself, directly or indirectly.
+The compiler selects the matching constructor from the arguments. The
+parameter lists must be distinguishable; changing only the return type
+is not enough.
 
-**Important:** Calling `Rectangle(1.0, 1.0);` inside the body does not
-delegate. It creates a separate temporary object. Delegation belongs in
-the member initializer list.
+## 5. Member initializer list
 
-## 7. `explicit`
-
-A constructor with one argument can allow an automatic conversion from
-that argument's type to the class type.
+The part after the constructor's colon is the **member initializer
+list**.
 
 ``` cpp
-class BankAccount {
+class Rectangle {
+    double length;
+    double width;
 public:
-    explicit BankAccount(int accountNumber) {}
+    Rectangle(double l, double w)
+        : length(l), width(w) { }
 };
-
-BankAccount a(1001);       // Allowed: direct construction
-BankAccount b{1001};       // Allowed: direct-list construction
-// BankAccount c = 1001;   // Error: copy-initialization would convert implicitly
 ```
 
-`explicit` tells the compiler not to use that constructor for implicit
-conversions. The compiler knows because `explicit` is part of the
-declaration and the language's overload/conversion rules enforce it.
+It initializes members **before the constructor body runs**.
 
-Why use it? It prevents surprising conversions and accidental object
-creation. For example, without `explicit`, a function taking
-`BankAccount` might accept an integer and silently construct an account
-from it.
+Why prefer it? - It initializes members directly instead of
+default-initializing them and assigning later. - It is required for
+reference members and `const` data members. - It is required when a
+member has no accessible default constructor. - It makes the
+initialization intent clear.
 
-### `explicit` conversion functions
-
-A conversion function converts an object of your class to another type:
+### Initialization versus assignment
 
 ``` cpp
-class Employee {
-    int id;
-public:
-    Employee(int value) : id(value) {}
-    explicit operator int() const { return id; }
-};
+// Initialization
+Rectangle(double l, double w) : length(l), width(w) { }
 
-Employee e(101);
-int id = static_cast<int>(e); // Explicit conversion is allowed
-// int other = e;             // Implicit conversion is rejected
+// Assignment after members have already been initialized
+Rectangle(double l, double w) {
+    length = l;
+    width = w;
+}
 ```
 
-`explicit` is valid on constructors and conversion functions, not
-ordinary functions such as `void display()`.
+These are not the same operation. In the second example, the members are
+initialized first (for fundamental types, they may have indeterminate
+values if not otherwise initialized), then assigned in the body.
 
-## 8. Defaulted constructors --- `= default`
+## 6. Default member initializers
 
-`= default` asks the compiler to generate the normal default
-implementation of a special member function.
+You can provide a default value directly where a data member is
+declared.
 
 ``` cpp
-class Employee {
-private:
-    int id = 0;
+class Server {
+    int port = 3306;
+    int timeout = 30;
 public:
-    Employee() = default;
-    Employee(int value) : id(value) {}
+    Server() = default;
+    Server(int p) : port(p) { }
 };
-
-Employee a;      // Default construction is available
-Employee b(101); // Parameterized construction
 ```
 
-This is useful when you want a default constructor even though you have
-declared other constructors, without writing an empty implementation
-yourself. A defaulted constructor is not a promise that every member
-automatically gets a meaningful business value: use member initializers
-or suitable member constructors.
+If a constructor does not explicitly initialize a member, its default
+member initializer is used. An explicit member initializer in the
+constructor takes precedence.
 
-## 9. Deleted constructors --- `= delete`
+## 7. Delegating constructors
 
-`= delete` makes a function unavailable. Calling it causes a
-compile-time error.
+A **delegating constructor** calls another constructor of the same class
+using its member initializer list. This avoids repeating initialization
+and validation logic.
+
+![Delegating constructor](delegation_flow.png)
+
+``` cpp
+class Rectangle {
+    double length;
+    double width;
+public:
+    Rectangle() : Rectangle(1.0, 1.0) { }
+
+    Rectangle(double l, double w)
+        : length(l), width(w) {
+        if (l <= 0 || w <= 0)
+            throw std::invalid_argument("Dimensions must be positive");
+    }
+};
+```
+
+The default constructor delegates to the two-argument constructor.
+
+**Common mistake:** Writing `Rectangle(1.0, 1.0);` inside the
+constructor body creates a temporary `Rectangle`; it does not initialize
+the current object.
+
+## 8. `explicit` constructors
+
+A one-argument constructor can sometimes be used by the compiler for an
+implicit conversion. Mark it `explicit` when that conversion should
+require the programmer's intention.
+
+``` cpp
+class Port {
+    int value;
+public:
+    explicit Port(int p) : value(p) { }
+};
+
+Port p1{8080};       // direct-list initialization: valid
+Port p2(8080);       // direct initialization: valid
+// Port p3 = 8080;   // error: implicit conversion blocked
+```
+
+`explicit` helps prevent accidental conversions. It is written in the
+class declaration, as part of the constructor declaration.
+
+An `explicit` conversion function can similarly prevent implicit
+conversion *out of* a class:
+
+``` cpp
+class Meter {
+    double value;
+public:
+    explicit operator double() const { return value; }
+};
+```
+
+Use `static_cast<double>(m)` when you intentionally want that
+conversion.
+
+## 9. Defaulted constructors (`= default`)
+
+Use `= default` to request the compiler-provided implementation of a
+special member function.
+
+``` cpp
+class Device {
+public:
+    Device() = default;
+};
+```
+
+This does **not** automatically mean every data member receives a
+meaningful business value. Use default member initializers when
+appropriate.
+
+## 10. Deleted constructors (`= delete`)
+
+Use `= delete` to explicitly prohibit an operation.
 
 ``` cpp
 class DatabaseConfig {
 public:
     DatabaseConfig() = delete;
-    DatabaseConfig(const char* host, int port) {}
+    explicit DatabaseConfig(const std::string& host) { }
 };
 
-// DatabaseConfig config;           // Error: default constructor deleted
-DatabaseConfig config("localhost", 5432); // Allowed
+// DatabaseConfig config;       // error: default construction is forbidden
 ```
 
-Use it when a particular way of creating an object must be prohibited.
-Deleted functions can also prevent unwanted copying or conversions.
+A deleted constructor can enforce a design rule: the caller must supply
+required information.
 
-## 10. Member initialization order
+## 11. Member initialization order
 
-C++ initializes members in the order they are **declared in the class**,
-not the order written in the initializer list.
+Members are initialized in the **order they are declared in the class**,
+not the order written in the constructor's initializer list.
+
+![Declaration order](initialization_order.png)
 
 ``` cpp
 class Example {
-private:
     int first;
     int second;
 public:
-    Example() : second(20), first(10) {}
+    Example() : second(20), first(10) { }
 };
 ```
 
-The actual order is `first`, then `second`, because that is the
-declaration order. The initializer list's written order does not change
-it.
+Even though `second` appears first in the initializer list, `first` is
+initialized first because it is declared first.
 
-This matters when one member's initializer depends on another. Reading a
-later-declared member before it has been initialized can cause undefined
-behavior.
+**Best practice:** Write the initializer list in the same order as the
+member declarations. This avoids confusion and compiler warnings.
 
-**Best practice:** Write the initializer list in exactly the same order
-as the member declarations.
+## 12. Exceptions and valid object construction
 
-## 11. Header files, source files, and compilation
+A constructor can reject invalid input by throwing an exception. If
+construction throws, the object is not successfully created and the
+caller cannot use it as a normal completed object.
 
-A typical small C++ project separates the class interface from its
-implementation:
+``` cpp
+#include <stdexcept>
+#include <string>
+
+class DatabaseConfig {
+    std::string host;
+    int port;
+public:
+    DatabaseConfig(const std::string& h, int p)
+        : host(h), port(p) {
+        if (host.empty() || p < 1 || p > 65535)
+            throw std::invalid_argument("Invalid database configuration");
+    }
+};
+```
+
+Catch the exception at an appropriate boundary:
+
+``` cpp
+try {
+    DatabaseConfig config{"localhost", 70000};
+}
+catch (const std::invalid_argument& e) {
+    std::cout << e.what() << '\n';
+}
+```
+
+## 13. Header, source and compilation recap
+
+A common project layout:
 
 ``` text
 Rectangle/
-├── Rectangle.h    // Class declaration
-├── Rectangle.cpp  // Member-function definitions
-└── main.cpp       // Creates and uses objects
+├── Rectangle.h       // class declaration
+├── Rectangle.cpp     // member-function definitions
+└── main.cpp          // program entry point and usage
 ```
 
--   **Header (`.h`):** Declares the class and its public interface. Put
-    `#pragma once` at the top (or use traditional include guards) to
-    prevent repeated inclusion within one translation unit.
--   **Implementation (`.cpp`):** Includes its own header and defines the
-    member functions. Do not put `#pragma once` here.
--   **Main (`.cpp`):** Includes the header to know the class declaration
-    and uses the class.
+-   Put the class declaration in the header.
+-   Put non-inline member-function definitions in the `.cpp` file.
+-   Use `#pragma once` (or include guards) in the header to prevent
+    repeated inclusion.
+-   Do not put `#pragma once` in an ordinary `.cpp` file.
+-   Include the headers each file directly needs.
+-   Include `"Rectangle.h"` for your own project header; use `<string>`
+    and `<iostream>` for standard library headers.
 
-`#include "Rectangle.h"` asks the preprocessor to include the header's
-contents in that source file. The header is not normally listed as a
-separate compilation input because it is included by the `.cpp` files.
-
-Compile both implementation source files:
+Compile both implementation files:
 
 ``` powershell
-g++ -Wall -Wextra -std=c++17 .\main.cpp .\Rectangle.cpp -o Rectangle
+g++ -std=c++17 -Wall -Wextra -pedantic main.cpp Rectangle.cpp -o app
 ```
 
-At a high level, the preprocessor handles includes, the compiler
-compiles each `.cpp` translation unit, and the linker combines the
-resulting object code into an executable. If a member function is
-defined in `Rectangle.cpp`, that `.cpp` must be compiled and linked.
-
-## 12. Design checklist
-
-Before considering a class complete, ask: - Does every constructor
-establish a valid initial state? - Are required values validated? - Can
-an object be created accidentally through an implicit conversion? Should
-a constructor be `explicit`? - Can constructors delegate to share
-initialization? - Are members initialized in declaration order? - Are
-declarations in the header and definitions in the correct `.cpp` file?
+Do not compile the header as a separate source file. The header is
+included by the `.cpp` files during preprocessing.
 
 ------------------------------------------------------------------------
 
-# Important C++ Interview Questions and Answers
-
-### 1. What is a constructor, and why is it used?
-
-A constructor is a special class member function that runs automatically
-when an object is created. It initializes the object's data members and
-helps establish a valid starting state. It has the same name as the
-class and no return type.
-
-### 2. What is the difference between a default and a parameterized constructor?
-
-A default constructor can be called without arguments and supplies
-default initial values. A parameterized constructor accepts arguments so
-the caller can provide initial values. Both initialize an object, but
-they offer different creation choices.
-
-### 3. Does the compiler always generate a default constructor?
-
-No. If a class declares no constructors, the compiler can implicitly
-declare a default constructor. If the class declares a constructor, such
-as a parameterized one, the compiler does not also implicitly declare
-the usual default constructor. You can request one with
-`ClassName() = default;` if it is valid.
-
-### 4. What is constructor overloading?
-
-It is defining multiple constructors in one class with different
-parameter lists. The compiler selects the appropriate overload based on
-the arguments used to create the object. Constructors cannot be
-overloaded by return type.
-
-### 5. What is a member initializer list?
-
-It is the part after the constructor's colon that initializes members
-before the constructor body runs. It directly initializes members and is
-necessary for `const` members, reference members, and members without an
-accessible default constructor. It is generally preferred to assigning
-values in the constructor body.
-
-### 6. What is the difference between initialization and assignment in a constructor?
-
-Initialization establishes a member's value as the member is created.
-Assignment changes the value of a member that has already been
-initialized. An initializer list performs initialization; assigning in
-the constructor body happens after member initialization.
-
-### 7. What is a delegating constructor?
-
-A delegating constructor uses its initializer list to call another
-constructor of the same class. This lets several constructors reuse one
-initialization implementation and reduces duplicated code. The target
-constructor initializes the members.
-
-### 8. Why is `explicit` used?
-
-`explicit` prevents a constructor from being used for implicit
-conversions to the class type. It helps avoid accidental conversions and
-surprising function calls. Direct construction remains possible, such as
-`BankAccount account(1001);`.
-
-### 9. Can `explicit` be used with conversion functions?
-
-Yes. An explicit conversion function, such as
-`explicit operator int() const`, prevents the class object from being
-implicitly converted to that target type. The caller can still request a
-conversion explicitly, for example with `static_cast<int>(object)`.
-
-### 10. Can `explicit` be used with an ordinary member function?
-
-No. It is used with constructors, conversion functions, and certain
-deduction guides---not ordinary functions such as `void display()`.
-
-### 11. What is the meaning of `= default`?
-
-It asks the compiler to generate the default implementation of a special
-member function, provided that implementation is valid. For example,
-`Employee() = default;` explicitly requests a default constructor.
-
-### 12. What is the meaning of `= delete`?
-
-It declares a function as unavailable. Any attempt to call it is
-rejected at compile time. A class can use `ClassName() = delete;` to
-prevent default construction.
-
-### 13. In what order are class members initialized?
-
-Members are initialized in the order they are declared inside the class,
-regardless of their order in the member initializer list. Writing the
-initializer list in declaration order makes the code clear and avoids
-mistakes.
-
-### 14. What happens if a constructor throws an exception?
-
-Construction fails and the object is not created. Fully constructed base
-classes and members are destroyed automatically during stack unwinding.
-The caller can handle the exception with an appropriate `try`/`catch`
-block.
-
-### 15. Why should constructors validate input?
-
-Validation prevents an object from starting in an invalid state. A
-constructor can reject invalid input by throwing an exception, so the
-caller knows construction failed instead of receiving an invalid object.
-
-### 16. What is the difference between `()` and `{}` during object initialization?
-
-Parentheses perform direct-initialization. Braces perform
-direct-list-initialization and prevent narrowing conversions; they can
-also prefer an `std::initializer_list` constructor when one is
-available. Both can call constructors, but overload resolution can
-differ.
-
-### 17. Why should a constructor not return a value?
-
-A constructor is a special initialization operation, not an ordinary
-function. Its purpose is to create and initialize an object, so the
-language does not allow it to declare a return type.
-
-### 18. What is the difference between a declaration and a definition?
-
-A declaration tells the compiler that a class member or function exists
-and describes its type and parameters. A definition provides the
-implementation. In a multi-file project, the header commonly contains
-declarations and a `.cpp` file contains definitions.
-
-------------------------------------------------------------------------
-
-## Final revision
+# Quick visual revision
 
   -----------------------------------------------------------------------
-  Feature                             Remember
+  Concept                             Main idea
   ----------------------------------- -----------------------------------
-  Default constructor                 Can be called with no arguments
+  Default constructor                 Can create an object without
+                                      arguments
 
-  Parameterized constructor           Accepts initialization values
+  Parameterized constructor           Receives values to initialize an
+                                      object
 
   Overloading                         Multiple constructors with
                                       different parameter lists
 
-  Initializer list                    Directly initializes members
+  Initializer list                    Initializes members before the
+                                      constructor body
+
+  Default member initializer          Supplies a member's fallback
+                                      initial value
 
   Delegating constructor              Reuses another constructor in the
                                       same class
 
-  `explicit`                          Blocks implicit conversions
+  `explicit`                          Blocks unwanted implicit
+                                      conversions
 
   `= default`                         Requests compiler-generated
                                       behavior
 
-  `= delete`                          Prohibits a function call
+  `= delete`                          Makes an operation unavailable
 
   Initialization order                Follows member declaration order
   -----------------------------------------------------------------------
 
-**Core principle:** A well-designed constructor should make it easy to
-create valid objects and difficult to create invalid ones.
+## Common mistakes to avoid
+
+1.  Giving a constructor a return type.
+2.  Assuming a parameterized constructor automatically leaves a default
+    constructor available.
+3.  Assigning members in the constructor body when direct initialization
+    is appropriate.
+4.  Creating a temporary object instead of delegating with
+    `: ClassName(args)`.
+5.  Assuming initializer-list order controls member initialization
+    order.
+6.  Forgetting that `explicit` blocks copy-initialization through an
+    implicit conversion.
+7.  Putting `#pragma once` in a `.cpp` file.
+8.  Including a `.cpp` file instead of compiling it with the other
+    source files.
+
+------------------------------------------------------------------------
+
+# Interview questions and answers
+
+### 1. What is a constructor in C++?
+
+A constructor is a special member function that runs automatically when
+an object is created. It initializes the object's members. It has the
+same name as the class and no return type.
+
+``` cpp
+class User {
+    int id;
+public:
+    User() : id(0) { }
+};
+```
+
+### 2. What is the difference between a default and parameterized constructor?
+
+A default constructor can be called without arguments. A parameterized
+constructor receives arguments from the caller.
+
+``` cpp
+class Box {
+    int size;
+public:
+    Box() : size(1) { }
+    Box(int s) : size(s) { }
+};
+
+Box a;       // default
+Box b{10};   // parameterized
+```
+
+### 3. What happens if we define a parameterized constructor but no default constructor?
+
+The compiler does not provide the usual implicit default constructor.
+Creating an object without arguments then causes a compile-time error.
+
+``` cpp
+class Item {
+public:
+    Item(int id) { }
+};
+
+// Item x;       // error
+Item y{10};      // valid
+```
+
+### 4. What is constructor overloading?
+
+It is defining multiple constructors in the same class with different
+parameter lists. The compiler chooses the matching overload based on the
+arguments.
+
+``` cpp
+class Point {
+public:
+    Point() { }
+    Point(int x) { }
+    Point(int x, int y) { }
+};
+```
+
+### 5. What is a member initializer list, and why is it useful?
+
+It initializes data members before the constructor body executes. It
+avoids unnecessary default initialization followed by assignment, and it
+is necessary for reference members, `const` members, and members without
+a usable default constructor.
+
+``` cpp
+class Account {
+    const int id;
+public:
+    Account(int value) : id(value) { }
+};
+```
+
+### 6. What is the difference between initialization and assignment?
+
+Initialization gives an object or member its initial value when it is
+created. Assignment changes the value of an object or member that
+already exists.
+
+``` cpp
+int a{10};  // initialization
+a = 20;     // assignment
+```
+
+### 7. What is a delegating constructor?
+
+A constructor that calls another constructor of the same class through
+its initializer list. It helps reuse setup and validation logic.
+
+``` cpp
+class User {
+    int age;
+public:
+    User() : User(18) { }
+    User(int a) : age(a) { }
+};
+```
+
+### 8. Why is `explicit` used?
+
+It prevents a constructor from being used for unintended implicit
+conversions.
+
+``` cpp
+class Distance {
+public:
+    explicit Distance(double value) { }
+};
+
+Distance d{5.5};     // valid
+// Distance d2 = 5.5; // error
+```
+
+### 9. What is the difference between `= default` and `= delete`?
+
+`= default` requests the compiler-generated implementation. `= delete`
+prohibits that operation.
+
+``` cpp
+class Example {
+public:
+    Example() = default;
+    Example(const Example&) = delete;
+};
+```
+
+This class can be default-constructed but cannot be copied.
+
+### 10. In what order are class members initialized?
+
+They are initialized in the order in which they are declared in the
+class, regardless of the order in the initializer list. Write the
+initializer list in declaration order to make the code clear and avoid
+warnings.
+
+### 11. Can a constructor throw an exception?
+
+Yes. A constructor can throw when it cannot establish a valid object
+state. The object is not considered successfully constructed, and the
+exception must be handled by the caller or a higher-level function.
+
+``` cpp
+if (port < 1 || port > 65535)
+    throw std::invalid_argument("Invalid port");
+```
+
+### 12. Can constructors be overloaded?
+
+Yes. Constructors can have different parameter lists. They cannot be
+overloaded only by changing a return type because constructors have no
+return type.
+
+### 13. Can a constructor be private?
+
+Yes. A private constructor prevents ordinary outside code from directly
+creating objects. It is useful in controlled-creation designs such as
+factory patterns and singleton-style designs.
+
+### 14. Can a constructor be `const` or `virtual`?
+
+No. Constructors cannot be declared `const` or `virtual`. A constructor
+creates and initializes an object; virtual dispatch applies to
+member-function calls on an already constructed object.
+
+### 15. Why should invalid objects be prevented?
+
+A class should maintain its invariants: rules that must always be true
+for a valid object. Validating constructor inputs prevents an object
+from entering normal use with an invalid state.
+
+------------------------------------------------------------------------
+
+# Final understanding checklist
+
+You have completed Module O2 when you can explain and implement these
+without copying examples:
+
+-   [ ] Create a default constructor.
+-   [ ] Create a parameterized constructor.
+-   [ ] Overload constructors.
+-   [ ] Initialize members using initializer lists.
+-   [ ] Explain initialization versus assignment.
+-   [ ] Use default member initializers.
+-   [ ] Delegate one constructor to another.
+-   [ ] Explain and use `explicit`.
+-   [ ] Use `= default` and `= delete`.
+-   [ ] Explain declaration-order initialization.
+-   [ ] Reject invalid configuration using exceptions.
+-   [ ] Separate a class into `.h`, `.cpp`, and `main.cpp`.
+
+**Module O2 completion target:** You should be able to design a class
+whose objects always begin in a valid state, while choosing the correct
+constructor for each creation scenario.
+
