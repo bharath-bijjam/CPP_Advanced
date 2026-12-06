@@ -2,8 +2,6 @@
 
 > **Goal:** Understand how a derived class can reuse and extend another class, how access changes through inheritance, and how C++ constructs and destroys inherited objects.
 
-![Animated visual guide to C++ inheritance](module-06-inheritance-visual-guide.gif)
-
 ---
 
 ## Contents
