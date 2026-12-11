@@ -1,1421 +1,1675 @@
-# Modern C++ Mastery
+# 🚀 Modern C++ Mastery
 
-> **A structured learning roadmap for Object-Oriented Programming, Copy/Move Semantics, RAII, Smart Pointers, Projects, and Interview Preparation.**
+> **A complete, trackable roadmap from OOP fundamentals to modern C++ ownership, RAII, smart pointers, projects, and interview-level mastery.**
 
-![C++](https://img.shields.io/badge/Language-C%2B%2B-blue?logo=cplusplus)
-![Focus](https://img.shields.io/badge/Focus-Modern%20C%2B%2B-00599C)
-![Status](https://img.shields.io/badge/Status-In%20Progress-orange)
+<p align="center">
+  <img src="https://img.shields.io/badge/Language-C%2B%2B-00599C?logo=cplusplus&logoColor=white" alt="C++" />
+  <img src="https://img.shields.io/badge/Roadmap-Complete-blue" alt="Complete roadmap" />
+  <img src="https://img.shields.io/badge/Tracking-GitHub%20Checklists-success" alt="GitHub checklists" />
+  <img src="https://img.shields.io/badge/Status-In%20Progress-orange" alt="In progress" />
+</p>
 
-## About this repository
-
-This repository is my structured journey through modern C++. It starts with OOP theory, moves into practical class design, then develops a strong understanding of object lifetime, resource ownership, copy/move behavior, and smart pointers. It also includes hands-on projects and interview preparation.
-
-## Learning roadmap
-
-| Part | Focus |
-|---|---|
-| 1 | OOP fundamentals — theory first |
-| A | Practical object-oriented programming |
-| B | Copy semantics, move semantics, and RAII |
-| C | Smart pointers and ownership |
-| D | Projects — beginner to advanced |
-| E | Interview-level mastery |
-
-## How I will use this repository
-
-- Keep theory notes and examples organized by module.
-- Implement the practice exercises in C++.
-- Complete the homework before moving to the next module.
-- Build the projects incrementally and commit progress with Git.
-- Revisit interview topics and explain concepts with code examples.
+This repository is my structured journey through modern C++. It begins with object-oriented programming, builds practical class-design skills, then moves into copy/move semantics, RAII, smart-pointer ownership, projects, and interview preparation.
 
 ---
 
-- Part 1: OOP Fundamentals, Theory First
-- Part A: Practical Object-Oriented Programming
-- Part B: Copy Semantics, Move Semantics and RAII
-- Part C: Smart Pointers and Ownership
-- Part D: Projects, Beginner to Advanced
-- Part E: Interview-Level Mastery
+## 🧭 Learning path
+
+```mermaid
+flowchart LR
+    A["Part 1<br/>OOP Theory"] --> B["Part A<br/>Practical OOP"]
+    B --> C["Part B<br/>Copy / Move / RAII"]
+    C --> D["Part C<br/>Smart Pointers"]
+    D --> E["Part D<br/>Projects"]
+    E --> F["Part E<br/>Interview Mastery"]
+```
+
+## 📊 Roadmap at a glance
+
+| Part | Learning focus | Modules / tracks | Completion |
+|---|---|---:|---|
+| **1** | OOP fundamentals — theory first | 10 modules | `0 / 10` |
+| **A** | Practical object-oriented programming | 10 modules | `0 / 10` |
+| **B** | Copy semantics, move semantics, and RAII | 10 modules | `0 / 10` |
+| **C** | Smart pointers and ownership | 11 modules | `0 / 11` |
+| **D** | Beginner, intermediate, and advanced projects | 3 levels + 1 major project | `0 / 4` |
+| **E** | Interview-level mastery | 4 modules | `0 / 4` |
+
+> **Tracking rule:** Open a module, complete its topics, then mark each checkbox as `[x]` in GitHub. Complete the practice and homework before moving to the next module. The summary counts above are manually updated.
+
+## 🗂️ Contents
+
+- [Part 1 — OOP Fundamentals](#part-1-oop-fundamentals-theory-only)
+- [Part A — Practical OOP](#part-a-practical-object-oriented-programming)
+- [Part B — Copy, Move, and RAII](#part-b-copy-semantics-move-semantics-and-raii)
+- [Part C — Smart Pointers and Ownership](#part-c-smart-pointers-and-ownership)
+- [Part D — Projects](#part-d-projects)
+- [Part E — Interview and Expert Masterclass](#part-e-interview-and-expert-masterclass)
+
+## ✅ How to use this README
+
+1. Expand one module using its **Open** dropdown.
+2. Study the topics in order and mark each one complete.
+3. Finish the **Practice** task to apply the concepts.
+4. Complete the **Homework** independently before advancing.
+5. Commit your code and notes alongside your progress.
+
+**GitHub checklist syntax:** change `- [ ]` to `- [x]` when an item is complete.
 
 ---
 
-## PART 1: OOP FUNDAMENTALS SYLLABUS, THEORY ONLY
 
-This part helps you understand C++ object design, memory, lifetime, and ownership before implementing advanced classes.
+## Part 1: OOP Fundamentals (Theory Only)
 
----
+This part builds the foundation: object design, memory, lifetime, relationships, inheritance, polymorphism, copying, RAII, and smart-pointer concepts.
 
-### MODULE 1: Classes and Objects
+### Module 1 — Classes and Objects
 
-1.	What is object-oriented programming?
-2.	What is a class?
-3.	What is an object?
-4.	Object state and behavior
-5.	Data members
-6.	Member functions
-7.	Access specifiers
-o	public
-o	private
-o	protected
-8.	Encapsulation
-9.	Information hiding
-10.	Class invariants
-11.	Difference between class and struct
-12.	Stack objects and heap objects
-13.	Object address and object size
-14.	Header and source separation
+<details>
+<summary>Open topic checklist</summary>
 
----
+- [ ] What is object-oriented programming?
+- [ ] What is a class?
+- [ ] What is an object?
+- [ ] Object state and behavior
+- [ ] Data members
+- [ ] Member functions
+- [ ] Access specifiers
+  - [ ] public
+  - [ ] private
+  - [ ] protected
+- [ ] Encapsulation
+- [ ] Information hiding
+- [ ] Class invariants
+- [ ] Difference between class and struct
+- [ ] Stack objects and heap objects
+- [ ] Object address and object size
+- [ ] Header and source separation
 
-### MODULE 2: Object Initialization and Destruction
+</details>
 
-1.	Default constructor
-2.	Parameterized constructor
-3.	Constructor overloading
-4.	Member initializer lists
-5.	Initialization versus assignment
-6.	Default member initializers
-7.	Delegating constructors
-8.	explicit constructors
-9.	Defaulted constructors
-10.	Deleted constructors
-11.	Destructor
-12.	Constructor execution order
-13.	Destructor execution order
-14.	Object lifetime
-15.	Scope-based destruction
-16.	Temporary objects
-17.	Static objects
-18.	Global objects
+### Module 2 — Object Initialization and Destruction
 
----
+<details>
+<summary>Open topic checklist</summary>
 
-### MODULE 3: Const-Correctness and Class-Level State
+- [ ] Default constructor
+- [ ] Parameterized constructor
+- [ ] Constructor overloading
+- [ ] Member initializer lists
+- [ ] Initialization versus assignment
+- [ ] Default member initializers
+- [ ] Delegating constructors
+- [ ] explicit constructors
+- [ ] Defaulted constructors
+- [ ] Deleted constructors
+- [ ] Destructor
+- [ ] Constructor execution order
+- [ ] Destructor execution order
+- [ ] Object lifetime
+- [ ] Scope-based destruction
+- [ ] Temporary objects
+- [ ] Static objects
+- [ ] Global objects
 
-1.	this pointer
-2.	Returning *this
-3.	Method chaining
-4.	Const objects
-5.	Const member functions
-6.	Const and non-const overloads
-7.	Const data members
-8.	Mutable data members
-9.	Logical constness
-10.	Static data members
-11.	Static member functions
-12.	Inline static members
-13.	Object-level state versus class-level state
-14.	Const-correct function interfaces
+</details>
 
----
+### Module 3 — Const-Correctness and Class-Level State
 
-### MODULE 4: Class Relationships
+<details>
+<summary>Open topic checklist</summary>
 
-1.	Association
-2.	Aggregation
-3.	Composition
-4.	Dependency
-5.	“Has-a” relationship
-6.	“Uses-a” relationship
-7.	Ownership relationship no
-8.	Lifetime relationship
-9.	Value members
-10.	Pointer members
-11.	Reference members
-12.	Nullable relationships
-13.	Forward declarations
-14.	Coupling and cohesion
-15.	Composition versus inheritance
+- [ ] this pointer
+- [ ] Returning *this
+- [ ] Method chaining
+- [ ] Const objects
+- [ ] Const member functions
+- [ ] Const and non-const overloads
+- [ ] Const data members
+- [ ] Mutable data members
+- [ ] Logical constness
+- [ ] Static data members
+- [ ] Static member functions
+- [ ] Inline static members
+- [ ] Object-level state versus class-level state
+- [ ] Const-correct function interfaces
 
----
+</details>
 
-### MODULE 5: Inheritance Fundamentals
+### Module 4 — Class Relationships
 
-1.	EBase class
-2.	Derived class
-3.	Public inheritance
-4.	Protected inheritance
-5.	Private inheritance
-6.	“Is-a” relationship
-7.	Access control in inheritance
-8.	Base-class initialization
-9.	Constructor order
-10.	Destructor order
-11.	Function hiding
-12.	Name lookup
-13.	using Base::function
-14.	Single inheritance
-15.	Multilevel inheritance
-16.	Hierarchical inheritance
-17.	Interface inheritance
-18.	Implementation inheritance
-19.	When inheritance should not be used
+<details>
+<summary>Open topic checklist</summary>
 
----
+- [ ] Association
+- [ ] Aggregation
+- [ ] Composition
+- [ ] Dependency
+- [ ] “Has-a” relationship
+- [ ] “Uses-a” relationship
+- [ ] Ownership relationship
+- [ ] Lifetime relationship
+- [ ] Value members
+- [ ] Pointer members
+- [ ] Reference members
+- [ ] Nullable relationships
+- [ ] Forward declarations
+- [ ] Coupling and cohesion
+- [ ] Composition versus inheritance
 
-### MODULE 6: Runtime Polymorphism
+</details>
 
-1.	What is polymorphism?
-2.	Compile-time polymorphism
-3.	Runtime polymorphism
-4.	Function overriding
-5.	Virtual functions
-6.	Dynamic dispatch
-7.	Base pointer and base reference
-8.	Pure virtual functions
-9.	Abstract classes
-10.	Interfaces in C++
-11.	override
-12.	final
-13.	Virtual destructors
-14.	Polymorphic destruction
-15.	Object slicing
-16.	Virtual-function table concept
-17.	Calling virtual functions in constructors
-18.	Calling virtual functions in destructors
-19.	Runtime polymorphism costs
+### Module 5 — Inheritance Fundamentals
 
----
+<details>
+<summary>Open topic checklist</summary>
 
-### MODULE 7: Multiple Inheritance and Casting
+- [ ] Base class
+- [ ] Derived class
+- [ ] Public inheritance
+- [ ] Protected inheritance
+- [ ] Private inheritance
+- [ ] “Is-a” relationship
+- [ ] Access control in inheritance
+- [ ] Base-class initialization
+- [ ] Constructor order
+- [ ] Destructor order
+- [ ] Function hiding
+- [ ] Name lookup
+- [ ] using Base::function
+- [ ] Single inheritance
+- [ ] Multilevel inheritance
+- [ ] Hierarchical inheritance
+- [ ] Interface inheritance
+- [ ] Implementation inheritance
+- [ ] When inheritance should not be used
 
-20.	Multiple inheritance
-21.	Multiple interface inheritance
-22.	Ambiguous base members
-23.	Diamond problem
-24.	Virtual inheritance
-25.	Virtual base classes
-26.	Constructor order with virtual bases
-27.	Upcasting
-28.	Downcasting
-29.	static_cast
-30.	dynamic_cast
-31.	const_cast
-32.	reinterpret_cast
-33.	Runtime Type Information
-34.	typeid
-35.	When casting indicates poor design
-36.
+</details>
 
----
+### Module 6 — Runtime Polymorphism
 
-### MODULE 8: Copying and Moving Objects, Theory Introduction
+<details>
+<summary>Open topic checklist</summary>
 
-1.	Copy constructor
-2.	Copy assignment operator
-3.	Shallow copy
-4.	Deep copy
-5.	Move constructor
-6.	Move assignment operator
-7.	Lvalues and rvalues
-8.	Rvalue references
-9.	std::move
-10.	Moved-from objects
-11.	Rule of Three
-12.	Rule of Five
-13.	Rule of Zero
-14.	Copyable objects
-15.	Move-only objects
-16.	Immovable objects
+- [ ] What is polymorphism?
+- [ ] Compile-time polymorphism
+- [ ] Runtime polymorphism
+- [ ] Function overriding
+- [ ] Virtual functions
+- [ ] Dynamic dispatch
+- [ ] Base pointer and base reference
+- [ ] Pure virtual functions
+- [ ] Abstract classes
+- [ ] Interfaces in C++
+- [ ] override
+- [ ] final
+- [ ] Virtual destructors
+- [ ] Polymorphic destruction
+- [ ] Object slicing
+- [ ] Virtual-function table concept
+- [ ] Calling virtual functions in constructors
+- [ ] Calling virtual functions in destructors
+- [ ] Runtime polymorphism costs
 
----
+</details>
 
-### MODULE 9: RAII and Resource Ownership, Theory Introduction
+### Module 7 — Multiple Inheritance and Casting
 
-1.	What is a resource?
-2.	Resource acquisition
-3.	Resource ownership
-4.	Resource release
-5.	Resource Acquisition Is Initialization
-6.	Scope-based cleanup
-7.	Deterministic destruction
-8.	Stack unwinding
-9.	RAII for memory
-10.	RAII for files
-11.	RAII for mutexes
-12.	RAII for threads
-13.	RAII for sockets
-14.	RAII for transactions
-15.	Exception-safe cleanup
-16.	Ownership versus observation
+<details>
+<summary>Open topic checklist</summary>
 
----
+- [ ] Multiple inheritance
+- [ ] Multiple interface inheritance
+- [ ] Ambiguous base members
+- [ ] Diamond problem
+- [ ] Virtual inheritance
+- [ ] Virtual base classes
+- [ ] Constructor order with virtual bases
+- [ ] Upcasting
+- [ ] Downcasting
+- [ ] static_cast
+- [ ] dynamic_cast
+- [ ] const_cast
+- [ ] reinterpret_cast
+- [ ] Runtime Type Information
+- [ ] typeid
+- [ ] When casting indicates poor design
 
-### MODULE 10: Smart-Pointer Theory
+</details>
 
-1.	Problems with raw owning pointers
-2.	Owning versus non-owning pointers
-3.	Exclusive ownership
-4.	Shared ownership
-5.	Weak observation
-6.	std::unique_ptr
-7.	std::shared_ptr
-8.	std::weak_ptr
-9.	Ownership transfer
-10.	Reference counting
-11.	Control-block concept
-12.	Circular ownership
-13.	Smart pointers with polymorphism
-14.	Smart pointers and thread safety
-15.	Choosing the correct pointer type
+### Module 8 — Copying and Moving Objects, Theory Introduction
 
----
+<details>
+<summary>Open topic checklist</summary>
 
-## PART A: PRACTICAL OBJECT-ORIENTED PROGRAMMING
+- [ ] Copy constructor
+- [ ] Copy assignment operator
+- [ ] Shallow copy
+- [ ] Deep copy
+- [ ] Move constructor
+- [ ] Move assignment operator
+- [ ] Lvalues and rvalues
+- [ ] Rvalue references
+- [ ] std::move
+- [ ] Moved-from objects
+- [ ] Rule of Three
+- [ ] Rule of Five
+- [ ] Rule of Zero
+- [ ] Copyable objects
+- [ ] Move-only objects
+- [ ] Immovable objects
 
----
+</details>
 
-### MODULE O1: Classes, Objects and Encapsulation
+### Module 9 — RAII and Resource Ownership, Theory Introduction
 
-**What You Learn**
+<details>
+<summary>Open topic checklist</summary>
 
-•	Class declaration and definition
-•	Creating objects
-•	Data members and member functions
-•	Access specifiers
-•	Encapsulation
-•	Class invariants
-•	Header and source separation
-**Practice**
+- [ ] What is a resource?
+- [ ] Resource acquisition
+- [ ] Resource ownership
+- [ ] Resource release
+- [ ] Resource Acquisition Is Initialization
+- [ ] Scope-based cleanup
+- [ ] Deterministic destruction
+- [ ] Stack unwinding
+- [ ] RAII for memory
+- [ ] RAII for files
+- [ ] RAII for mutexes
+- [ ] RAII for threads
+- [ ] RAII for sockets
+- [ ] RAII for transactions
+- [ ] Exception-safe cleanup
+- [ ] Ownership versus observation
 
-•	Create an Employee class
-•	Add ID, name, department and salary
-•	Validate salary
-•	Separate declaration and implementation
-**Homework**
+</details>
 
-•	Create a BankAccount class
-•	Add deposit and withdrawal
-•	Prevent invalid operations
-•	Use separate .hpp, .cpp and main.cpp files
+### Module 10 — Smart-Pointer Theory
 
----
+<details>
+<summary>Open topic checklist</summary>
 
-### MODULE O2: Constructors and Initialization
+- [ ] Problems with raw owning pointers
+- [ ] Owning versus non-owning pointers
+- [ ] Exclusive ownership
+- [ ] Shared ownership
+- [ ] Weak observation
+- [ ] std::unique_ptr
+- [ ] std::shared_ptr
+- [ ] std::weak_ptr
+- [ ] Ownership transfer
+- [ ] Reference counting
+- [ ] Control-block concept
+- [ ] Circular ownership
+- [ ] Smart pointers with polymorphism
+- [ ] Smart pointers and thread safety
+- [ ] Choosing the correct pointer type
 
-**What You Learn**
+</details>
 
-•	Default constructor
-•	Parameterized constructor
-•	Constructor overloading
-•	Member initializer lists
-•	Delegating constructors
-•	explicit
-•	Defaulted and deleted constructors
-•	Member initialization order
-**Practice**
 
-•	Create a Rectangle class
-•	Add default and parameterized constructors
-•	Use constructor delegation
-•	Validate dimensions
-**Homework**
+## Part A: Practical Object-Oriented Programming
 
-•	Create a DatabaseConfig class
-•	Add host, port, timeout and retry count
-•	Provide default and custom configurations
-•	Prevent invalid configuration objects
+Turn the OOP concepts into working C++ classes and small systems. Complete both practice and homework for each module.
 
----
+### Module O1 — Classes, Objects and Encapsulation
 
-### MODULE O3: Destructors and Object Lifetime
+<details>
+<summary>Open learning checklist, practice and homework</summary>
 
-**What You Learn**
+#### 📘 What to learn
 
-•	Destructor syntax
-•	Scope-based destruction
-•	Local, static and dynamic object lifetime
-•	Member destruction order
-•	Temporary objects
-•	Dangling pointers and references
-•	Memory leaks
-•	Double deletion
-•	Use-after-free
-**Practice**
+- [ ] Class declaration and definition
+- [ ] Creating objects
+- [ ] Data members and member functions
+- [ ] Access specifiers
+- [ ] Encapsulation
+- [ ] Class invariants
+- [ ] Header and source separation
 
-•	Create a Trace class
-•	Print constructor and destructor calls
-•	Test nested scopes and arrays of objects
-**Homework**
+#### 🧪 Practice
 
-•	Create a DynamicBuffer class
-•	Allocate an integer array
-•	Release memory in the destructor
-•	Add indexed read and write operations
-•	Demonstrate the problem caused by default copying
+- [ ] Create an Employee class
+- [ ] Add ID, name, department and salary
+- [ ] Validate salary
+- [ ] Separate declaration and implementation
 
----
+#### 🏁 Homework
 
-### MODULE O4: this, Const-Correctness and Static Members
+- [ ] Create a BankAccount class
+- [ ] Add deposit and withdrawal
+- [ ] Prevent invalid operations
+- [ ] Use separate .hpp, .cpp and main.cpp files
 
-**What You Learn**
+</details>
 
-•	this pointer
-•	Returning *this
-•	Method chaining
-•	Const member functions
-•	Const overloads
-•	Mutable members
-•	Static data members
-•	Static member functions
-•	Inline static members
-**Practice**
+### Module O2 — Constructors and Initialization
 
-•	Create a chainable Counter class
-•	Track live objects using a static member
-•	Add const query functions
-**Homework**
+<details>
+<summary>Open learning checklist, practice and homework</summary>
 
-•	Create a ConnectionConfig class
-•	Give every object a unique ID
-•	Track live and total-created objects
-•	Add const and non-const access functions
+#### 📘 What to learn
 
----
+- [ ] Default constructor
+- [ ] Parameterized constructor
+- [ ] Constructor overloading
+- [ ] Member initializer lists
+- [ ] Delegating constructors
+- [ ] explicit
+- [ ] Defaulted and deleted constructors
+- [ ] Member initialization order
 
-### MODULE O5: Composition and Object Relationships
+#### 🧪 Practice
 
-**What You Learn**
+- [ ] Create a Rectangle class
+- [ ] Add default and parameterized constructors
+- [ ] Use constructor delegation
+- [ ] Validate dimensions
 
-•	Association
-•	Aggregation
-•	Composition
-•	Dependency
-•	Ownership
-•	Value, pointer and reference members
-•	Composition versus inheritance
-•	Forward declarations
-**Practice**
+#### 🏁 Homework
 
-•	Create Engine and Car
-•	Make Car own its Engine
-•	Create Employee containing an Address
-**Homework**
+- [ ] Create a DatabaseConfig class
+- [ ] Add host, port, timeout and retry count
+- [ ] Provide default and custom configurations
+- [ ] Prevent invalid configuration objects
+
+</details>
+
+### Module O3 — Destructors and Object Lifetime
+
+<details>
+<summary>Open learning checklist, practice and homework</summary>
+
+#### 📘 What to learn
+
+- [ ] Destructor syntax
+- [ ] Scope-based destruction
+- [ ] Local, static and dynamic object lifetime
+- [ ] Member destruction order
+- [ ] Temporary objects
+- [ ] Dangling pointers and references
+- [ ] Memory leaks
+- [ ] Double deletion
+- [ ] Use-after-free
+
+#### 🧪 Practice
+
+- [ ] Create a Trace class
+- [ ] Print constructor and destructor calls
+- [ ] Test nested scopes and arrays of objects
+
+#### 🏁 Homework
+
+- [ ] Create a DynamicBuffer class
+- [ ] Allocate an integer array
+- [ ] Release memory in the destructor
+- [ ] Add indexed read and write operations
+- [ ] Demonstrate the problem caused by default copying
+
+</details>
+
+### Module O4 — this, Const-Correctness and Static Members
+
+<details>
+<summary>Open learning checklist, practice and homework</summary>
+
+#### 📘 What to learn
+
+- [ ] this pointer
+- [ ] Returning *this
+- [ ] Method chaining
+- [ ] Const member functions
+- [ ] Const overloads
+- [ ] Mutable members
+- [ ] Static data members
+- [ ] Static member functions
+- [ ] Inline static members
+
+#### 🧪 Practice
+
+- [ ] Create a chainable Counter class
+- [ ] Track live objects using a static member
+- [ ] Add const query functions
+
+#### 🏁 Homework
+
+- [ ] Create a ConnectionConfig class
+- [ ] Give every object a unique ID
+- [ ] Track live and total-created objects
+- [ ] Add const and non-const access functions
+
+</details>
+
+### Module O5 — Composition and Object Relationships
+
+<details>
+<summary>Open learning checklist, practice and homework</summary>
+
+#### 📘 What to learn
+
+- [ ] Association
+- [ ] Aggregation
+- [ ] Composition
+- [ ] Dependency
+- [ ] Ownership
+- [ ] Value, pointer and reference members
+- [ ] Composition versus inheritance
+- [ ] Forward declarations
+
+#### 🧪 Practice
+
+- [ ] Create Engine and Car
+- [ ] Make Car own its Engine
+- [ ] Create Employee containing an Address
+
+#### 🏁 Homework
 
 **Build an order model using:**
-
-•	Customer
-•	Address
-•	Product
-•	OrderItem
-•	Order
+- [ ] Customer
+- [ ] Address
+- [ ] Product
+- [ ] OrderItem
+- [ ] Order
 Document the owner of every object.
 
----
+</details>
 
-### MODULE O6: Inheritance
+### Module O6 — Inheritance
 
-**What You Learn**
+<details>
+<summary>Open learning checklist, practice and homework</summary>
 
-•	Base and derived classes
-•	Public inheritance
-•	Protected members
-•	Base-class initialization
-•	Construction and destruction order
-•	Function hiding
-•	using declarations
-•	Inheritance versus composition
-**Practice**
+#### 📘 What to learn
+
+- [ ] Base and derived classes
+- [ ] Public inheritance
+- [ ] Protected members
+- [ ] Base-class initialization
+- [ ] Construction and destruction order
+- [ ] Function hiding
+- [ ] using declarations
+- [ ] Inheritance versus composition
+
+#### 🧪 Practice
 
 **Create:**
-
+```text
 Employee
-  ├── Developer
-  ├── Tester
-  └── Manager
-**Homework**
+├── Developer
+├── Tester
+└── Manager
+```
+
+#### 🏁 Homework
 
 **Create:**
-
+```text
 Account
-  ├── SavingsAccount
-  ├── CurrentAccount
-  └── FixedDepositAccount
-•	Keep common state in Account
-•	Add specialized behavior
-•	Demonstrate construction and destruction order
+├── SavingsAccount
+├── CurrentAccount
+└── FixedDepositAccount
+```
+- [ ] Keep common state in Account
+- [ ] Add specialized behavior
+- [ ] Demonstrate construction and destruction order
 
----
+</details>
 
-### MODULE O7: Runtime Polymorphism
+### Module O7 — Runtime Polymorphism
 
-**What You Learn**
+<details>
+<summary>Open learning checklist, practice and homework</summary>
 
-•	Virtual functions
-•	Function overriding
-•	Dynamic dispatch
-•	Abstract classes
-•	Pure virtual functions
-•	override
-•	final
-•	Virtual destructors
-•	Object slicing
-•	Base pointers and references
-**Practice**
+#### 📘 What to learn
+
+- [ ] Virtual functions
+- [ ] Function overriding
+- [ ] Dynamic dispatch
+- [ ] Abstract classes
+- [ ] Pure virtual functions
+- [ ] override
+- [ ] final
+- [ ] Virtual destructors
+- [ ] Object slicing
+- [ ] Base pointers and references
+
+#### 🧪 Practice
 
 **Create:**
-
+```text
 Notification
-  ├── EmailNotification
-  ├── SMSNotification
-  └── ConsoleNotification
-**Homework**
+├── EmailNotification
+├── SMSNotification
+└── ConsoleNotification
+```
+
+#### 🏁 Homework
 
 **Create:**
-
+```text
 FileProcessor
-  ├── TextProcessor
-  ├── CsvProcessor
-  └── BinaryProcessor
-•	Use an abstract base class
-•	Process through base references
-•	Prevent object slicing
-•	Provide a virtual destructor
+├── TextProcessor
+├── CsvProcessor
+└── BinaryProcessor
+```
+- [ ] Use an abstract base class
+- [ ] Process through base references
+- [ ] Prevent object slicing
+- [ ] Provide a virtual destructor
 
----
+</details>
 
-### MODULE O8: Multiple Inheritance and Interfaces
+### Module O8 — Multiple Inheritance and Interfaces
 
-**What You Learn**
+<details>
+<summary>Open learning checklist, practice and homework</summary>
 
-•	Multiple inheritance
-•	Pure interface inheritance
-•	Ambiguous members
-•	Diamond inheritance
-•	Virtual inheritance
-•	Interface segregation
-•	Composition alternative
-**Practice**
+#### 📘 What to learn
+
+- [ ] Multiple inheritance
+- [ ] Pure interface inheritance
+- [ ] Ambiguous members
+- [ ] Diamond inheritance
+- [ ] Virtual inheritance
+- [ ] Interface segregation
+- [ ] Composition alternative
+
+#### 🧪 Practice
 
 **Create:**
-
 Printable
 Serializable
 Implement both interfaces in a Report class.
-**Homework**
 
-•	Create a diamond hierarchy
-•	Resolve it using virtual inheritance
-•	Redesign the same hierarchy using composition
-•	Compare both designs
+#### 🏁 Homework
 
----
+- [ ] Create a diamond hierarchy
+- [ ] Resolve it using virtual inheritance
+- [ ] Redesign the same hierarchy using composition
+- [ ] Compare both designs
 
-### MODULE O9: Operator Overloading
+</details>
 
-**What You Learn**
+### Module O9 — Operator Overloading
 
-•	Member and non-member operators
-•	Arithmetic operators
-•	Comparison operators
-•	Compound assignment
-•	Stream operators
-•	Subscript operator
-•	Function-call operator
-•	Prefix and postfix operators
-•	Conversion operators
-**Practice**
+<details>
+<summary>Open learning checklist, practice and homework</summary>
+
+#### 📘 What to learn
+
+- [ ] Member and non-member operators
+- [ ] Arithmetic operators
+- [ ] Comparison operators
+- [ ] Compound assignment
+- [ ] Stream operators
+- [ ] Subscript operator
+- [ ] Function-call operator
+- [ ] Prefix and postfix operators
+- [ ] Conversion operators
+
+#### 🧪 Practice
 
 Create a Money class supporting:
-•	Addition
-•	Subtraction
-•	Equality
-•	Ordering
-•	Stream output
-**Homework**
+- [ ] Addition
+- [ ] Subtraction
+- [ ] Equality
+- [ ] Ordering
+- [ ] Stream output
+
+#### 🏁 Homework
 
 Create a Matrix2x2 class supporting:
-•	Addition
-•	Multiplication
-•	Equality
-•	Indexed access
-•	Stream output
+- [ ] Addition
+- [ ] Multiplication
+- [ ] Equality
+- [ ] Indexed access
+- [ ] Stream output
 
----
+</details>
 
-### MODULE O10: Practical OOP Design Principles
+### Module O10 — Practical OOP Design Principles
 
-**What You Learn**
+<details>
+<summary>Open learning checklist, practice and homework</summary>
 
-•	Single Responsibility Principle
-•	Open/Closed Principle
-•	Liskov Substitution Principle
-•	Interface Segregation Principle
-•	Dependency Inversion Principle
-•	Composition over inheritance
-•	Dependency injection
-•	High cohesion
-•	Low coupling
-•	Avoiding God classes
-•	Avoiding deep inheritance
-**Practice**
+#### 📘 What to learn
+
+- [ ] Single Responsibility Principle
+- [ ] Open/Closed Principle
+- [ ] Liskov Substitution Principle
+- [ ] Interface Segregation Principle
+- [ ] Dependency Inversion Principle
+- [ ] Composition over inheritance
+- [ ] Dependency injection
+- [ ] High cohesion
+- [ ] Low coupling
+- [ ] Avoiding God classes
+- [ ] Avoiding deep inheritance
+
+#### 🧪 Practice
 
 Split a single file-processing class into:
-•	File reader
-•	Parser
-•	Validator
-•	Processor
-•	Output writer
-•	Logger
-**Homework**
+- [ ] File reader
+- [ ] Parser
+- [ ] Validator
+- [ ] Processor
+- [ ] Output writer
+- [ ] Logger
+
+#### 🏁 Homework
 
 Design a payment-processing system using:
-•	PaymentMethod
-•	CardPayment
-•	BankTransfer
-•	PaymentValidator
-•	PaymentProcessor
-•	AuditLogger
+- [ ] PaymentMethod
+- [ ] CardPayment
+- [ ] BankTransfer
+- [ ] PaymentValidator
+- [ ] PaymentProcessor
+- [ ] AuditLogger
 Apply practical SOLID principles.
 
----
+</details>
 
-## PART B: COPY SEMANTICS, MOVE SEMANTICS AND RAII
 
----
+## Part B: Copy Semantics, Move Semantics, and RAII
 
-### MODULE R1: Copy Constructor and Copy Assignment
+Learn how objects copy and move, how resources are owned, and how RAII provides reliable cleanup.
 
-**What You Learn**
+### Module R1 — Copy Constructor and Copy Assignment
 
-•	Copy initialization
-•	Copy constructor
-•	Copy assignment
-•	Construction versus assignment
-•	Compiler-generated copying
-•	Member-wise copying
-•	Shallow copy
-•	Deep copy
-•	Self-assignment
-•	Deleted copying
-**Practice**
+<details>
+<summary>Open learning checklist, practice and homework</summary>
 
-•	Add deep copying to DynamicBuffer
-•	Log copy constructor and copy assignment calls
-•	Test copying empty and non-empty buffers
-**Homework**
+#### 📘 What to learn
+
+- [ ] Copy initialization
+- [ ] Copy constructor
+- [ ] Copy assignment
+- [ ] Construction versus assignment
+- [ ] Compiler-generated copying
+- [ ] Member-wise copying
+- [ ] Shallow copy
+- [ ] Deep copy
+- [ ] Self-assignment
+- [ ] Deleted copying
+
+#### 🧪 Practice
+
+- [ ] Add deep copying to DynamicBuffer
+- [ ] Log copy constructor and copy assignment calls
+- [ ] Test copying empty and non-empty buffers
+
+#### 🏁 Homework
 
 Create a SimpleString class with:
-•	Dynamic character storage
-•	Deep-copy constructor
-•	Deep-copy assignment
-•	Indexed access
-•	Independent copied objects
+- [ ] Dynamic character storage
+- [ ] Deep-copy constructor
+- [ ] Deep-copy assignment
+- [ ] Indexed access
+- [ ] Independent copied objects
 
----
+</details>
 
-### MODULE R2: Rule of Three
+### Module R2 — Rule of Three
 
-**What You Learn**
+<details>
+<summary>Open learning checklist, practice and homework</summary>
 
-•	Destructor
-•	Copy constructor
-•	Copy assignment
-•	Resource-owning classes
-•	Double-deletion prevention
-•	Leak prevention
-•	Copy-and-swap introduction
-•	When copying should be disabled
-**Practice**
+#### 📘 What to learn
+
+- [ ] Destructor
+- [ ] Copy constructor
+- [ ] Copy assignment
+- [ ] Resource-owning classes
+- [ ] Double-deletion prevention
+- [ ] Leak prevention
+- [ ] Copy-and-swap introduction
+- [ ] When copying should be disabled
+
+#### 🧪 Practice
 
 Apply the Rule of Three to:
-•	Dynamic integer buffer
-•	C-style string wrapper
-•	Dynamic matrix
-**Homework**
+- [ ] Dynamic integer buffer
+- [ ] C-style string wrapper
+- [ ] Dynamic matrix
+
+#### 🏁 Homework
 
 Create an Image class containing:
-•	Width and height
-•	Dynamic pixel storage
-•	Deep-copy constructor
-•	Deep-copy assignment
-•	Destructor
+- [ ] Width and height
+- [ ] Dynamic pixel storage
+- [ ] Deep-copy constructor
+- [ ] Deep-copy assignment
+- [ ] Destructor
 
----
+</details>
 
-### MODULE R3: Lvalues, Rvalues and References
+### Module R3 — Lvalues, Rvalues and References
 
-**What You Learn**
+<details>
+<summary>Open learning checklist, practice and homework</summary>
 
-•	Lvalues
-•	Rvalues
-•	Lvalue references
-•	Const lvalue references
-•	Rvalue references
-•	Temporary objects
-•	Reference binding
-•	Lifetime extension
-•	Named rvalue references
-•	std::move
-**Practice**
+#### 📘 What to learn
+
+- [ ] Lvalues
+- [ ] Rvalues
+- [ ] Lvalue references
+- [ ] Const lvalue references
+- [ ] Rvalue references
+- [ ] Temporary objects
+- [ ] Reference binding
+- [ ] Lifetime extension
+- [ ] Named rvalue references
+- [ ] std::move
+
+#### 🧪 Practice
 
 Create overloads accepting:
-•	T&
-•	const T&
-•	T&&
+- [ ] T&
+- [ ] const T&
+- [ ] T&&
 Call them using named objects, const objects and temporary objects.
-**Homework**
 
-•	Predict overload selection for different expressions
-•	Verify the results
-•	Demonstrate temporary lifetime extension
-•	Demonstrate one dangling-reference problem
+#### 🏁 Homework
 
----
+- [ ] Predict overload selection for different expressions
+- [ ] Verify the results
+- [ ] Demonstrate temporary lifetime extension
+- [ ] Demonstrate one dangling-reference problem
 
-### MODULE R4: Move Constructor and Move Assignment
+</details>
 
-**What You Learn**
+### Module R4 — Move Constructor and Move Assignment
 
-•	Motivation for moving
-•	Move constructor
-•	Move assignment
-•	Resource transfer
-•	std::move
-•	Moved-from state
-•	Move-only types
-•	Moving from empty objects
-•	Moving into non-empty objects
-•	Self-move considerations
-**Practice**
+<details>
+<summary>Open learning checklist, practice and homework</summary>
+
+#### 📘 What to learn
+
+- [ ] Motivation for moving
+- [ ] Move constructor
+- [ ] Move assignment
+- [ ] Resource transfer
+- [ ] std::move
+- [ ] Moved-from state
+- [ ] Move-only types
+- [ ] Moving from empty objects
+- [ ] Moving into non-empty objects
+- [ ] Self-move considerations
+
+#### 🧪 Practice
 
 Add move operations to DynamicBuffer.
-•	Transfer the buffer pointer
-•	Reset the source
-•	Log all copy and move operations
-**Homework**
+- [ ] Transfer the buffer pointer
+- [ ] Reset the source
+- [ ] Log all copy and move operations
+
+#### 🏁 Homework
 
 Create a move-only FileHandle:
-•	Open file in constructor
-•	Close file in destructor
-•	Delete copying
-•	Support move construction
-•	Support move assignment
-•	Provide an empty moved-from state
+- [ ] Open file in constructor
+- [ ] Close file in destructor
+- [ ] Delete copying
+- [ ] Support move construction
+- [ ] Support move assignment
+- [ ] Provide an empty moved-from state
 
----
+</details>
 
-### MODULE R5: noexcept and Efficient Moving
+### Module R5 — noexcept and Efficient Moving
 
-**What You Learn**
+<details>
+<summary>Open learning checklist, practice and homework</summary>
 
-•	Meaning of noexcept
-•	Non-throwing move operations
-•	Move versus copy fallback
-•	Conditional noexcept
-•	Non-throwing swap
-•	Destructor exception rules
-•	Why move operations should often be noexcept
-**Practice**
+#### 📘 What to learn
 
-•	Mark valid move operations noexcept
-•	Implement swap
-•	Compare throwing and non-throwing move types
-**Homework**
+- [ ] Meaning of noexcept
+- [ ] Non-throwing move operations
+- [ ] Move versus copy fallback
+- [ ] Conditional noexcept
+- [ ] Non-throwing swap
+- [ ] Destructor exception rules
+- [ ] Why move operations should often be noexcept
+
+#### 🧪 Practice
+
+- [ ] Mark valid move operations noexcept
+- [ ] Implement swap
+- [ ] Compare throwing and non-throwing move types
+
+#### 🏁 Homework
 
 Upgrade the Image class:
-•	Add move construction
-•	Add move assignment
-•	Add non-throwing swap
-•	Preserve deep-copy behavior
-•	Maintain a valid empty moved-from state
+- [ ] Add move construction
+- [ ] Add move assignment
+- [ ] Add non-throwing swap
+- [ ] Preserve deep-copy behavior
+- [ ] Maintain a valid empty moved-from state
 
----
+</details>
 
-### MODULE R6: Rule of Five
+### Module R6 — Rule of Five
 
-**What You Learn**
+<details>
+<summary>Open learning checklist, practice and homework</summary>
 
-•	Destructor
-•	Copy constructor
-•	Copy assignment
-•	Move constructor
-•	Move assignment
-•	Coordinating special member functions
-•	Copyable and movable classes
-•	Move-only classes
-•	Immovable classes
-•	Defaulted and deleted operations
-**Practice**
+#### 📘 What to learn
+
+- [ ] Destructor
+- [ ] Copy constructor
+- [ ] Copy assignment
+- [ ] Move constructor
+- [ ] Move assignment
+- [ ] Coordinating special member functions
+- [ ] Copyable and movable classes
+- [ ] Move-only classes
+- [ ] Immovable classes
+- [ ] Defaulted and deleted operations
+
+#### 🧪 Practice
 
 Implement all five special members for:
-•	DynamicBuffer
-•	SimpleString
-•	Image
-**Homework**
+- [ ] DynamicBuffer
+- [ ] SimpleString
+- [ ] Image
+
+#### 🏁 Homework
 
 Create a PacketBuffer:
-•	Dynamic byte storage
-•	Size and capacity
-•	Deep copying
-•	Efficient moving
-•	Reset operation
-•	Empty state
-•	Non-throwing swap
+- [ ] Dynamic byte storage
+- [ ] Size and capacity
+- [ ] Deep copying
+- [ ] Efficient moving
+- [ ] Reset operation
+- [ ] Empty state
+- [ ] Non-throwing swap
 
----
+</details>
 
-### MODULE R7: Rule of Zero
+### Module R7 — Rule of Zero
 
-**What You Learn**
+<details>
+<summary>Open learning checklist, practice and homework</summary>
 
-•	Resource-managing member types
-•	Compiler-generated special members
-•	Avoiding manual resource management
-•	Defaulted operations
-•	Deleted operations
-•	Value semantics
-•	Rule of Zero versus Rule of Five
-•	Separating business logic from resource management
-**Practice**
+#### 📘 What to learn
 
-•	Refactor a manually managed class
-•	Replace raw ownership with resource-managing members
-•	Remove unnecessary special member functions
-**Homework**
+- [ ] Resource-managing member types
+- [ ] Compiler-generated special members
+- [ ] Avoiding manual resource management
+- [ ] Defaulted operations
+- [ ] Deleted operations
+- [ ] Value semantics
+- [ ] Rule of Zero versus Rule of Five
+- [ ] Separating business logic from resource management
+
+#### 🧪 Practice
+
+- [ ] Refactor a manually managed class
+- [ ] Replace raw ownership with resource-managing members
+- [ ] Remove unnecessary special member functions
+
+#### 🏁 Homework
 
 Classify these types as copyable, move-only, immovable or Rule of Zero:
-•	Customer
-•	Configuration
-•	File handle
-•	Mutex wrapper
-•	Network connection
-•	Message
-•	Logger
-•	Database transaction
+- [ ] Customer
+- [ ] Configuration
+- [ ] File handle
+- [ ] Mutex wrapper
+- [ ] Network connection
+- [ ] Message
+- [ ] Logger
+- [ ] Database transaction
 
----
+</details>
 
-### MODULE R8: RAII Fundamentals
+### Module R8 — RAII Fundamentals
 
-**What You Learn**
+<details>
+<summary>Open learning checklist, practice and homework</summary>
 
-•	Resource acquisition
-•	Resource ownership
-•	Scope-based cleanup
-•	Deterministic destruction
-•	Stack unwinding
-•	RAII for memory
-•	RAII for files
-•	RAII for mutexes
-•	RAII for threads
-•	RAII for transactions
-•	Non-throwing destructors
-**Practice**
+#### 📘 What to learn
+
+- [ ] Resource acquisition
+- [ ] Resource ownership
+- [ ] Scope-based cleanup
+- [ ] Deterministic destruction
+- [ ] Stack unwinding
+- [ ] RAII for memory
+- [ ] RAII for files
+- [ ] RAII for mutexes
+- [ ] RAII for threads
+- [ ] RAII for transactions
+- [ ] Non-throwing destructors
+
+#### 🧪 Practice
 
 **Create:**
+- [ ] ScopeTimer
+- [ ] FileGuard
+- [ ] MutexGuard
+- [ ] FlagResetGuard
 
-•	ScopeTimer
-•	FileGuard
-•	MutexGuard
-•	FlagResetGuard
-**Homework**
+#### 🏁 Homework
 
 Create a TransactionGuard:
-•	Begin transaction in constructor
-•	Roll back in destructor
-•	Allow explicit commit
-•	Prevent copying
-•	Support safe moving
-•	Test early return and exceptions
+- [ ] Begin transaction in constructor
+- [ ] Roll back in destructor
+- [ ] Allow explicit commit
+- [ ] Prevent copying
+- [ ] Support safe moving
+- [ ] Test early return and exceptions
 
----
+</details>
 
-### MODULE R9: Exception Safety with RAII
+### Module R9 — Exception Safety with RAII
 
-**What You Learn**
+<details>
+<summary>Open learning checklist, practice and homework</summary>
 
-•	Stack unwinding
-•	Constructor exceptions
-•	Partially constructed objects
-•	Basic exception guarantee
-•	Strong exception guarantee
-•	No-throw guarantee
-•	Commit-or-rollback
-•	Copy-and-swap
-•	Multiple-resource acquisition
-**Practice**
+#### 📘 What to learn
 
-•	Acquire two resources and throw an exception
-•	Compare manual cleanup with RAII cleanup
-•	Test destruction during exception propagation
-**Homework**
+- [ ] Stack unwinding
+- [ ] Constructor exceptions
+- [ ] Partially constructed objects
+- [ ] Basic exception guarantee
+- [ ] Strong exception guarantee
+- [ ] No-throw guarantee
+- [ ] Commit-or-rollback
+- [ ] Copy-and-swap
+- [ ] Multiple-resource acquisition
+
+#### 🧪 Practice
+
+- [ ] Acquire two resources and throw an exception
+- [ ] Compare manual cleanup with RAII cleanup
+- [ ] Test destruction during exception propagation
+
+#### 🏁 Homework
 
 Create a ConfigurationUpdateGuard:
-•	Preserve original configuration
-•	Apply temporary modifications
-•	Commit successful updates
-•	Restore original values on failure
-•	Provide strong exception safety
+- [ ] Preserve original configuration
+- [ ] Apply temporary modifications
+- [ ] Commit successful updates
+- [ ] Restore original values on failure
+- [ ] Provide strong exception safety
 
----
+</details>
 
-### MODULE R10: Copy/Move with Polymorphism
+### Module R10 — Copy/Move with Polymorphism
 
-**What You Learn**
+<details>
+<summary>Open learning checklist, practice and homework</summary>
 
-•	Copying base and derived objects
-•	Moving base and derived objects
-•	Object slicing
-•	Polymorphic copying
-•	Virtual clone pattern
-•	Deep-copying polymorphic objects
-•	Move-only polymorphic objects
-**Practice**
+#### 📘 What to learn
+
+- [ ] Copying base and derived objects
+- [ ] Moving base and derived objects
+- [ ] Object slicing
+- [ ] Polymorphic copying
+- [ ] Virtual clone pattern
+- [ ] Deep-copying polymorphic objects
+- [ ] Move-only polymorphic objects
+
+#### 🧪 Practice
 
 **Create:**
-
+```text
 Shape
-  ├── Circle
-  └── Rectangle
+├── Circle
+└── Rectangle
+```
 Add a virtual clone() operation.
-**Homework**
+
+#### 🏁 Homework
 
 **Create:**
-
+```text
 Document
-  ├── TextDocument
-  ├── SpreadsheetDocument
-  └── CompositeDocument
-•	Support deep polymorphic copying
-•	Prevent slicing
-•	Add efficient move behavior
+├── TextDocument
+├── SpreadsheetDocument
+└── CompositeDocument
+```
+- [ ] Support deep polymorphic copying
+- [ ] Prevent slicing
+- [ ] Add efficient move behavior
 
----
+</details>
 
-## PART C: SMART POINTERS AND OWNERSHIP
 
----
+## Part C: Smart Pointers and Ownership
 
-### MODULE S1: Ownership Models
+Build a clear ownership model using unique ownership, shared ownership, weak observation, and safe lifetime management.
 
-**What You Learn**
+### Module S1 — Ownership Models
 
-•	Value ownership
-•	Owning pointers
-•	Non-owning pointers
-•	Borrowed references
-•	Nullable access
-•	Exclusive ownership
-•	Shared ownership
-•	Weak observation
-•	Ownership transfer
-•	Ownership graphs
-•	Lifetime contracts
-•	When no pointer is required
-**Practice**
+<details>
+<summary>Open learning checklist, practice and homework</summary>
+
+#### 📘 What to learn
+
+- [ ] Value ownership
+- [ ] Owning pointers
+- [ ] Non-owning pointers
+- [ ] Borrowed references
+- [ ] Nullable access
+- [ ] Exclusive ownership
+- [ ] Shared ownership
+- [ ] Weak observation
+- [ ] Ownership transfer
+- [ ] Ownership graphs
+- [ ] Lifetime contracts
+- [ ] When no pointer is required
+
+#### 🧪 Practice
 
 Identify ownership for:
-•	Application
-•	Logger
-•	Configuration
-•	Task manager
-•	Worker
-•	Task
-•	Callback
-**Homework**
+- [ ] Application
+- [ ] Logger
+- [ ] Configuration
+- [ ] Task manager
+- [ ] Worker
+- [ ] Task
+- [ ] Callback
+
+#### 🏁 Homework
 
 Draw the ownership graph for your multithreaded task-processing system.
 Document:
-•	Creator
-•	Owner
-•	Observer
-•	Destroyer
-•	Transfer rules
-•	Shared lifetime
+- [ ] Creator
+- [ ] Owner
+- [ ] Observer
+- [ ] Destroyer
+- [ ] Transfer rules
+- [ ] Shared lifetime
 
----
+</details>
 
-### MODULE S2: std::unique_ptr
+### Module S2 — std::unique_ptr
 
-**What You Learn**
+<details>
+<summary>Open learning checklist, practice and homework</summary>
 
-•	Exclusive ownership
-•	std::unique_ptr
-•	std::make_unique
-•	Empty state
-•	Automatic destruction
-•	get()
-•	reset()
-•	release()
-•	swap()
-•	Moving ownership
-•	Passing ownership
-•	Returning ownership
-•	Borrowing the managed object
-**Practice**
+#### 📘 What to learn
 
-•	Create objects using make_unique
-•	Transfer ownership between functions
-•	Return ownership from a factory
-•	Reset and swap owners
-**Homework**
+- [ ] Exclusive ownership
+- [ ] std::unique_ptr
+- [ ] std::make_unique
+- [ ] Empty state
+- [ ] Automatic destruction
+- [ ] get()
+- [ ] reset()
+- [ ] release()
+- [ ] swap()
+- [ ] Moving ownership
+- [ ] Passing ownership
+- [ ] Returning ownership
+- [ ] Borrowing the managed object
+
+#### 🧪 Practice
+
+- [ ] Create objects using make_unique
+- [ ] Transfer ownership between functions
+- [ ] Return ownership from a factory
+- [ ] Reset and swap owners
+
+#### 🏁 Homework
 
 **Build a directory tree:**
-
+```text
 Directory
-  ├── File
-  ├── File
-  └── Directory
-•	Parent exclusively owns children
-•	Transfer subdirectories
-•	Remove children safely
-•	Verify recursive cleanup
+├── File
+├── File
+└── Directory
+```
+- [ ] Parent exclusively owns children
+- [ ] Transfer subdirectories
+- [ ] Remove children safely
+- [ ] Verify recursive cleanup
 
----
+</details>
 
-### MODULE S3: unique_ptr with Polymorphism
+### Module S3 — unique_ptr with Polymorphism
 
-**What You Learn**
+<details>
+<summary>Open learning checklist, practice and homework</summary>
 
-•	unique_ptr<Derived>
-•	unique_ptr<Base>
-•	Derived-to-base conversion
-•	Virtual destruction
-•	Heterogeneous collections
-•	Factory functions
-•	Polymorphic clone
-•	Move-only polymorphic objects
-**Practice**
+#### 📘 What to learn
+
+- [ ] unique_ptr<Derived>
+- [ ] unique_ptr<Base>
+- [ ] Derived-to-base conversion
+- [ ] Virtual destruction
+- [ ] Heterogeneous collections
+- [ ] Factory functions
+- [ ] Polymorphic clone
+- [ ] Move-only polymorphic objects
+
+#### 🧪 Practice
 
 Store multiple shapes in:
 std::vector<std::unique_ptr<Shape>>
-**Homework**
+
+#### 🏁 Homework
 
 Create a command framework:
+```text
 Command
-  ├── OpenCommand
-  ├── SaveCommand
-  ├── PrintCommand
-  └── CompositeCommand
-•	Use exclusive ownership
-•	Support polymorphic execution
-•	Support deep clone
-•	Avoid raw owning pointers
+├── OpenCommand
+├── SaveCommand
+├── PrintCommand
+└── CompositeCommand
+```
+- [ ] Use exclusive ownership
+- [ ] Support polymorphic execution
+- [ ] Support deep clone
+- [ ] Avoid raw owning pointers
 
----
+</details>
 
-### MODULE S4: Custom Deleters and C Resources
+### Module S4 — Custom Deleters and C Resources
 
-**What You Learn**
+<details>
+<summary>Open learning checklist, practice and homework</summary>
 
-•	Default deleter
-•	Custom deleter
-•	Lambda deleter
-•	Function-object deleter
-•	Function-pointer deleter
-•	unique_ptr<T[]>
-•	Handling FILE*
-•	Handling sockets
-•	Handling library handles
-•	Matching allocation and deallocation APIs
-**Practice**
+#### 📘 What to learn
+
+- [ ] Default deleter
+- [ ] Custom deleter
+- [ ] Lambda deleter
+- [ ] Function-object deleter
+- [ ] Function-pointer deleter
+- [ ] unique_ptr<T[]>
+- [ ] Handling FILE*
+- [ ] Handling sockets
+- [ ] Handling library handles
+- [ ] Matching allocation and deallocation APIs
+
+#### 🧪 Practice
 
 **Wrap:**
+- [ ] FILE*
+- [ ] Mock socket handle
+- [ ] Mock database handle
 
-•	FILE*
-•	Mock socket handle
-•	Mock database handle
-**Homework**
+#### 🏁 Homework
 
 Create move-only RAII wrappers for:
-•	C file handle
-•	Database connection
-•	Library resource
+- [ ] C file handle
+- [ ] Database connection
+- [ ] Library resource
 No manual cleanup should be required in client code.
 
----
+</details>
 
-### MODULE S5: Smart Pointers in Function Interfaces
+### Module S5 — Smart Pointers in Function Interfaces
 
-**What You Learn**
+<details>
+<summary>Open learning checklist, practice and homework</summary>
 
-•	Required borrow using references
-•	Optional borrow using raw pointers
-•	Ownership transfer using unique_ptr
-•	Returning ownership
-•	Shared ownership parameters
-•	Weak observation
-•	Reseating a smart pointer
-•	Avoiding unnecessary smart-pointer parameters
-•	Documenting lifetime requirements
-**Practice**
+#### 📘 What to learn
+
+- [ ] Required borrow using references
+- [ ] Optional borrow using raw pointers
+- [ ] Ownership transfer using unique_ptr
+- [ ] Returning ownership
+- [ ] Shared ownership parameters
+- [ ] Weak observation
+- [ ] Reseating a smart pointer
+- [ ] Avoiding unnecessary smart-pointer parameters
+- [ ] Documenting lifetime requirements
+
+#### 🧪 Practice
 
 Design functions for:
-•	Required read-only access
-•	Required mutable access
-•	Optional access
-•	Ownership transfer
-•	Ownership return
-•	Shared ownership
-**Homework**
+- [ ] Required read-only access
+- [ ] Required mutable access
+- [ ] Optional access
+- [ ] Ownership transfer
+- [ ] Ownership return
+- [ ] Shared ownership
+
+#### 🏁 Homework
 
 Design ownership-aware APIs for:
-•	TaskManager
-•	TaskQueue
-•	Worker
-•	Task
-•	Logger
-•	Configuration
+- [ ] TaskManager
+- [ ] TaskQueue
+- [ ] Worker
+- [ ] Task
+- [ ] Logger
+- [ ] Configuration
 
----
+</details>
 
-### MODULE S6: std::shared_ptr
+### Module S6 — std::shared_ptr
 
-**What You Learn**
+<details>
+<summary>Open learning checklist, practice and homework</summary>
 
-•	Shared ownership
-•	std::make_shared
-•	Reference counting
-•	Control block
-•	Copying and moving shared owners
-•	Object destruction
-•	Control-block destruction
-•	reset()
-•	use_count()
-•	Shared ownership cost
-•	Shared lifetime versus thread safety
-•	When not to use shared_ptr
-**Practice**
+#### 📘 What to learn
 
-•	Share a configuration between services
-•	Copy and reset owners
-•	Observe final destruction
-•	Convert unique_ptr to shared_ptr
-**Homework**
+- [ ] Shared ownership
+- [ ] std::make_shared
+- [ ] Reference counting
+- [ ] Control block
+- [ ] Copying and moving shared owners
+- [ ] Object destruction
+- [ ] Control-block destruction
+- [ ] reset()
+- [ ] use_count()
+- [ ] Shared ownership cost
+- [ ] Shared lifetime versus thread safety
+- [ ] When not to use shared_ptr
+
+#### 🧪 Practice
+
+- [ ] Share a configuration between services
+- [ ] Copy and reset owners
+- [ ] Observe final destruction
+- [ ] Convert unique_ptr to shared_ptr
+
+#### 🏁 Homework
 
 **Build a shared-document system:**
+- [ ] Multiple sessions own one document
+- [ ] Sessions end independently
+- [ ] Document survives while an owner exists
+- [ ] Document is destroyed after the last owner
+- [ ] Synchronize mutable document data separately
 
-•	Multiple sessions own one document
-•	Sessions end independently
-•	Document survives while an owner exists
-•	Document is destroyed after the last owner
-•	Synchronize mutable document data separately
+</details>
 
----
+### Module S7 — std::weak_ptr
 
-### MODULE S7: std::weak_ptr
+<details>
+<summary>Open learning checklist, practice and homework</summary>
 
-**What You Learn**
+#### 📘 What to learn
 
-•	Non-owning shared-lifetime observation
-•	weak_ptr
-•	lock()
-•	expired()
-•	Ownership cycles
-•	Breaking cycles
-•	Parent-child relationships
-•	Observer relationships
-•	Publisher-subscriber relationships
-•	Safe callback lifetimes
-**Practice**
+- [ ] Non-owning shared-lifetime observation
+- [ ] weak_ptr
+- [ ] lock()
+- [ ] expired()
+- [ ] Ownership cycles
+- [ ] Breaking cycles
+- [ ] Parent-child relationships
+- [ ] Observer relationships
+- [ ] Publisher-subscriber relationships
+- [ ] Safe callback lifetimes
 
-•	Create a shared_ptr ownership cycle
-•	Observe missing destruction
-•	Replace one ownership direction with weak_ptr
-•	Verify cleanup
-**Homework**
+#### 🧪 Practice
+
+- [ ] Create a shared_ptr ownership cycle
+- [ ] Observe missing destruction
+- [ ] Replace one ownership direction with weak_ptr
+- [ ] Verify cleanup
+
+#### 🏁 Homework
 
 **Build a publisher-subscriber system:**
+- [ ] Subscribers are independently owned
+- [ ] Publisher stores weak subscribers
+- [ ] Expired subscribers are removed
+- [ ] Publisher does not extend subscriber lifetime
 
-•	Subscribers are independently owned
-•	Publisher stores weak subscribers
-•	Expired subscribers are removed
-•	Publisher does not extend subscriber lifetime
+</details>
 
----
+### Module S8 — enable_shared_from_this
 
-### MODULE S8: enable_shared_from_this
+<details>
+<summary>Open learning checklist, practice and homework</summary>
 
-**What You Learn**
+#### 📘 What to learn
 
-•	Problem with shared_ptr(this)
-•	Multiple control blocks
-•	std::enable_shared_from_this
-•	shared_from_this()
-•	weak_from_this()
-•	Factory construction
-•	Callback registration
-•	Avoiding callback cycles
-**Practice**
+- [ ] Problem with shared_ptr(this)
+- [ ] Multiple control blocks
+- [ ] std::enable_shared_from_this
+- [ ] shared_from_this()
+- [ ] weak_from_this()
+- [ ] Factory construction
+- [ ] Callback registration
+- [ ] Avoiding callback cycles
 
-•	Create a shared-owned Session
-•	Obtain shared ownership from inside the object
-•	Register a weak callback
-**Homework**
+#### 🧪 Practice
+
+- [ ] Create a shared-owned Session
+- [ ] Obtain shared ownership from inside the object
+- [ ] Register a weak callback
+
+#### 🏁 Homework
 
 Create a connection manager:
-•	Connections use shared ownership
-•	Callbacks safely access connections
-•	Manager does not create ownership cycles
-•	Connections are destroyed correctly
+- [ ] Connections use shared ownership
+- [ ] Callbacks safely access connections
+- [ ] Manager does not create ownership cycles
+- [ ] Connections are destroyed correctly
 
----
+</details>
 
-### MODULE S9: PImpl with unique_ptr
+### Module S9 — PImpl with unique_ptr
 
-**What You Learn**
+<details>
+<summary>Open learning checklist, practice and homework</summary>
 
-•	Pointer to Implementation
-•	Forward declarations
-•	Incomplete types
-•	unique_ptr<Impl>
-•	Out-of-line destructor
-•	Hidden implementation
-•	Reduced header dependencies
-•	PImpl copy and move policy
-•	Public-library interface preparation
-**Practice**
+#### 📘 What to learn
+
+- [ ] Pointer to Implementation
+- [ ] Forward declarations
+- [ ] Incomplete types
+- [ ] unique_ptr<Impl>
+- [ ] Out-of-line destructor
+- [ ] Hidden implementation
+- [ ] Reduced header dependencies
+- [ ] PImpl copy and move policy
+- [ ] Public-library interface preparation
+
+#### 🧪 Practice
 
 Create a NetworkClient using PImpl.
-**Homework**
+
+#### 🏁 Homework
 
 Create a DatabaseClient:
-•	Small public header
-•	Hidden implementation
-•	Move support
-•	Explicit copy policy
-•	Out-of-line destructor
+- [ ] Small public header
+- [ ] Hidden implementation
+- [ ] Move support
+- [ ] Explicit copy policy
+- [ ] Out-of-line destructor
 
----
+</details>
 
-### MODULE S10: Smart Pointers and Multithreading
+### Module S10 — Smart Pointers and Multithreading
 
-**What You Learn**
+<details>
+<summary>Open learning checklist, practice and homework</summary>
 
-•	Moving unique_ptr into threads
-•	Task ownership transfer
-•	Sharing objects across threads
-•	shared_ptr<const T>
-•	Lifetime safety versus thread safety
-•	Capturing smart pointers in lambdas
-•	Weak callbacks
-•	Raw this capture risks
-•	Callback ownership cycles
-•	Shutdown lifetime management
-**Practice**
+#### 📘 What to learn
 
-•	Move unique_ptr<Task> into a worker
-•	Share immutable configuration
-•	Access a service through weak_ptr
-•	Create and remove a callback cycle
-**Homework**
+- [ ] Moving unique_ptr into threads
+- [ ] Task ownership transfer
+- [ ] Sharing objects across threads
+- [ ] shared_ptr<const T>
+- [ ] Lifetime safety versus thread safety
+- [ ] Capturing smart pointers in lambdas
+- [ ] Weak callbacks
+- [ ] Raw this capture risks
+- [ ] Callback ownership cycles
+- [ ] Shutdown lifetime management
+
+#### 🧪 Practice
+
+- [ ] Move unique_ptr<Task> into a worker
+- [ ] Share immutable configuration
+- [ ] Access a service through weak_ptr
+- [ ] Create and remove a callback cycle
+
+#### 🏁 Homework
 
 Upgrade your thread pool:
-•	Queue owns unique_ptr<Task>
-•	Ownership moves from submitter to queue to worker
-•	Configuration is shared and immutable
-•	Callbacks use weak ownership
-•	Shutdown causes no use-after-free
-•	No ownership cycles
+- [ ] Queue owns unique_ptr<Task>
+- [ ] Ownership moves from submitter to queue to worker
+- [ ] Configuration is shared and immutable
+- [ ] Callbacks use weak ownership
+- [ ] Shutdown causes no use-after-free
+- [ ] No ownership cycles
 
----
+</details>
 
-### MODULE S11: Smart-Pointer Mistakes and Debugging
+### Module S11 — Smart-Pointer Mistakes and Debugging
 
-**What You Learn**
+<details>
+<summary>Open learning checklist, practice and homework</summary>
 
-•	Using shared_ptr by default
-•	Creating multiple owners from one raw pointer
-•	Deleting get()
-•	Misusing release()
-•	Dereferencing moved-from pointers
-•	Ownership cycles
-•	shared_ptr(this)
-•	Missing virtual destructor
-•	Callback cycles
-•	Assuming pointee thread safety
-•	AddressSanitizer
-•	LeakSanitizer
-•	UndefinedBehaviorSanitizer
-•	ThreadSanitizer
-**Practice**
+#### 📘 What to learn
+
+- [ ] Using shared_ptr by default
+- [ ] Creating multiple owners from one raw pointer
+- [ ] Deleting get()
+- [ ] Misusing release()
+- [ ] Dereferencing moved-from pointers
+- [ ] Ownership cycles
+- [ ] shared_ptr(this)
+- [ ] Missing virtual destructor
+- [ ] Callback cycles
+- [ ] Assuming pointee thread safety
+- [ ] AddressSanitizer
+- [ ] LeakSanitizer
+- [ ] UndefinedBehaviorSanitizer
+- [ ] ThreadSanitizer
+
+#### 🧪 Practice
 
 Create and fix:
-•	Double deletion
-•	Use-after-free
-•	Ownership cycle
-•	Moved-from dereference
-•	Missing virtual destructor
-•	Raw this callback failure
-**Homework**
+- [ ] Double deletion
+- [ ] Use-after-free
+- [ ] Ownership cycle
+- [ ] Moved-from dereference
+- [ ] Missing virtual destructor
+- [ ] Raw this callback failure
+
+#### 🏁 Homework
 
 Create ten broken ownership programs.
 For every program:
-•	Identify the bug
-•	Run the relevant sanitizer
-•	Correct the ownership design
-•	Verify clean execution
+- [ ] Identify the bug
+- [ ] Run the relevant sanitizer
+- [ ] Correct the ownership design
+- [ ] Verify clean execution
 
----
+</details>
 
-## PART D: PROJECTS
 
----
+## Part D: Projects
 
-### Beginner Projects
+Turn the syllabus into complete, integrated programs. Work from beginner to advanced, and keep the major project as the capstone.
 
-1.	Bank-account class system
-2.	Employee-management model
-3.	Shape hierarchy
-4.	Deep-copyable dynamic buffer
-5.	Move-only file wrapper
-6.	Scope timer
-7.	Transaction guard
 
----
+### 🌱 Beginner projects
 
-### Intermediate Projects
+<details>
+<summary>Open beginner project checklist</summary>
 
-1.	Polymorphic notification framework
-2.	Command-processing framework
-3.	Directory tree using unique_ptr
-4.	Publisher-subscriber system using weak_ptr
-5.	Shared-document system
-6.	RAII resource-wrapper library
+- [ ] Bank-account class system
+- [ ] Employee-management model
+- [ ] Shape hierarchy
+- [ ] Deep-copyable dynamic buffer
+- [ ] Move-only file wrapper
+- [ ] Scope timer
+- [ ] Transaction guard
 
----
+</details>
 
-### Advanced Projects
+### 🧩 Intermediate projects
 
-1.	Ownership-safe thread pool
-2.	Polymorphic document object model
-3.	PImpl-based database client library
-4.	Mini service framework
-5.	Connection manager with weak callbacks
+<details>
+<summary>Open intermediate project checklist</summary>
 
----
+- [ ] Polymorphic notification framework
+- [ ] Command-processing framework
+- [ ] Directory tree using `unique_ptr`
+- [ ] Publisher-subscriber system using `weak_ptr`
+- [ ] Shared-document system
+- [ ] RAII resource-wrapper library
 
-### Major Project: Production-Style Task Processing Framework
+</details>
 
-**Requirements**
+### 🏗️ Advanced projects
 
-•	Abstract Task interface
-•	Multiple concrete task types
-•	unique_ptr<Task> ownership
-•	Thread-safe task queue
-•	Worker pool
-•	Shared immutable configuration
-•	Weak completion callbacks
-•	RAII-based worker shutdown
-•	No raw owning pointers
-•	No ownership cycles
-•	Copy/move policy documented for every class
-•	AddressSanitizer-clean execution
-•	ThreadSanitizer-clean shared-state access
+<details>
+<summary>Open advanced project checklist</summary>
 
----
+- [ ] Ownership-safe thread pool
+- [ ] Polymorphic document object model
+- [ ] PImpl-based database client library
+- [ ] Mini service framework
+- [ ] Connection manager with weak callbacks
 
-## PART E: INTERVIEW AND EXPERT MASTERCLASS
+</details>
 
----
+### 🏆 Major project — Production-style task-processing framework
 
-### MODULE E1: OOP Interview Topics
+<details>
+<summary>Open major project requirements</summary>
 
-**What You Learn**
+- [ ] Abstract `Task` interface
+- [ ] Multiple concrete task types
+- [ ] `unique_ptr<Task>` ownership
+- [ ] Thread-safe task queue
+- [ ] Worker pool
+- [ ] Shared immutable configuration
+- [ ] Weak completion callbacks
+- [ ] RAII-based worker shutdown
+- [ ] No raw owning pointers
+- [ ] No ownership cycles
+- [ ] Copy/move policy documented for every class
+- [ ] AddressSanitizer-clean execution
+- [ ] ThreadSanitizer-clean shared-state access
 
-•	Encapsulation versus abstraction
-•	Composition versus inheritance
-•	Overloading versus overriding versus hiding
-•	Object slicing
-•	Virtual destructors
-•	Abstract classes and interfaces
-•	Dynamic dispatch
-•	Virtual-table concept
-•	Construction and destruction order
-•	Diamond inheritance
-•	SOLID principles
-•	Value semantics versus identity semantics
-**Homework**
+</details>
 
-•	Explain every topic using one code example
-•	Refactor an inheritance-heavy design using composition
 
----
+## Part E: Interview and Expert Masterclass
 
-### MODULE E2: Copy and Move Interview Topics
+Consolidate the concepts, explain trade-offs, and demonstrate mastery with code and design reasoning.
 
-**What You Learn**
+### Module E1 — OOP Interview Topics
 
-•	Copy constructor versus copy assignment
-•	Shallow versus deep copy
-•	Rule of Three
-•	Rule of Five
-•	Rule of Zero
-•	Lvalue versus rvalue
-•	std::move
-•	Moved-from states
-•	noexcept
-•	Copy elision
-•	Copy-and-swap
-•	Move-only class design
-•	Deleted special members
-**Homework**
+<details>
+<summary>Open learning checklist, practice and homework</summary>
+
+#### 📘 What to learn
+
+- [ ] Encapsulation versus abstraction
+- [ ] Composition versus inheritance
+- [ ] Overloading versus overriding versus hiding
+- [ ] Object slicing
+- [ ] Virtual destructors
+- [ ] Abstract classes and interfaces
+- [ ] Dynamic dispatch
+- [ ] Virtual-table concept
+- [ ] Construction and destruction order
+- [ ] Diamond inheritance
+- [ ] SOLID principles
+- [ ] Value semantics versus identity semantics
+
+#### 🏁 Homework
+
+- [ ] Explain every topic using one code example
+- [ ] Refactor an inheritance-heavy design using composition
+
+</details>
+
+### Module E2 — Copy and Move Interview Topics
+
+<details>
+<summary>Open learning checklist, practice and homework</summary>
+
+#### 📘 What to learn
+
+- [ ] Copy constructor versus copy assignment
+- [ ] Shallow versus deep copy
+- [ ] Rule of Three
+- [ ] Rule of Five
+- [ ] Rule of Zero
+- [ ] Lvalue versus rvalue
+- [ ] std::move
+- [ ] Moved-from states
+- [ ] noexcept
+- [ ] Copy elision
+- [ ] Copy-and-swap
+- [ ] Move-only class design
+- [ ] Deleted special members
+
+#### 🏁 Homework
 
 **Create:**
+- [ ] One Rule-of-Zero class
+- [ ] One deep-copyable class
+- [ ] One move-only class
+- [ ] One immovable class
+- [ ] One polymorphically cloneable class
 
-•	One Rule-of-Zero class
-•	One deep-copyable class
-•	One move-only class
-•	One immovable class
-•	One polymorphically cloneable class
+</details>
 
----
+### Module E3 — RAII Interview Topics
 
-### MODULE E3: RAII Interview Topics
+<details>
+<summary>Open learning checklist, practice and homework</summary>
 
-**What You Learn**
+#### 📘 What to learn
 
-•	RAII
-•	Deterministic destruction
-•	Stack unwinding
-•	Constructor failure
-•	Non-throwing destructors
-•	Exception guarantees
-•	RAII for locks
-•	RAII for files
-•	RAII for threads
-•	RAII for transactions
-•	Multi-resource cleanup
-**Homework**
+- [ ] RAII
+- [ ] Deterministic destruction
+- [ ] Stack unwinding
+- [ ] Constructor failure
+- [ ] Non-throwing destructors
+- [ ] Exception guarantees
+- [ ] RAII for locks
+- [ ] RAII for files
+- [ ] RAII for threads
+- [ ] RAII for transactions
+- [ ] Multi-resource cleanup
+
+#### 🏁 Homework
 
 Acquire these resources in one operation:
-•	File
-•	Buffer
-•	Mutex
-•	Database transaction
+- [ ] File
+- [ ] Buffer
+- [ ] Mutex
+- [ ] Database transaction
 Cause failure after each acquisition stage and verify automatic cleanup.
 
----
+</details>
 
-### MODULE E4: Smart-Pointer Interview Topics
+### Module E4 — Smart-Pointer Interview Topics
 
-**What You Learn**
+<details>
+<summary>Open learning checklist, practice and homework</summary>
 
-•	unique_ptr versus shared_ptr
-•	shared_ptr control block
-•	weak_ptr
-•	Ownership cycles
-•	make_unique
-•	make_shared
-•	Smart-pointer function parameters
-•	enable_shared_from_this
-•	Custom deleters
-•	Polymorphic ownership
-•	PImpl
-•	Smart-pointer thread safety
-•	Lifetime safety versus data-race safety
-**Homework**
+#### 📘 What to learn
+
+- [ ] unique_ptr versus shared_ptr
+- [ ] shared_ptr control block
+- [ ] weak_ptr
+- [ ] Ownership cycles
+- [ ] make_unique
+- [ ] make_shared
+- [ ] Smart-pointer function parameters
+- [ ] enable_shared_from_this
+- [ ] Custom deleters
+- [ ] Polymorphic ownership
+- [ ] PImpl
+- [ ] Smart-pointer thread safety
+- [ ] Lifetime safety versus data-race safety
+
+#### 🏁 Homework
 
 Take your final task-processing project and document:
-•	Owner of every object
-•	Observer of every object
-•	Destruction order
-•	Copy/move policy
-•	Thread-access policy
-•	Cycle-prevention strategy
-•	Justification for every shared_ptr
+- [ ] Owner of every object
+- [ ] Observer of every object
+- [ ] Destruction order
+- [ ] Copy/move policy
+- [ ] Thread-access policy
+- [ ] Cycle-prevention strategy
+- [ ] Justification for every shared_ptr
+
+</details>
+
 
 ---
 
+## 🎯 Completion principles
+
+- **Understand before implementing:** be able to explain the concept in your own words.
+- **Code every important concept:** do not treat reading as practical completion.
+- **Test edge cases:** include invalid input, empty objects, lifetime boundaries, and failure paths where relevant.
+- **Track ownership explicitly:** know who creates, owns, observes, and destroys every resource.
+- **Prefer simple designs:** use abstractions and smart pointers when they solve a real design problem, not automatically.
+
+> **Final goal:** Build modern C++ programs with clear object responsibilities, predictable lifetimes, safe resource ownership, and maintainable designs.
+
+---
+
+<p align="center">
+  <strong>Modern C++ Mastery</strong><br />
+  <sub>Learn → Practice → Homework → Build Projects → Review</sub>
+</p>
