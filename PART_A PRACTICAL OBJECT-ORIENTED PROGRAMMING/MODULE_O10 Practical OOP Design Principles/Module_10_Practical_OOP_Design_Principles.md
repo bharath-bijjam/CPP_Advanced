@@ -45,6 +45,38 @@ classDiagram
     }
 ```
 
+### C++ example: separate reading from logging
+
+```cpp
+#include <iostream>
+#include <string>
+
+class FileReader {
+public:
+    std::string readFile() {
+        return "File content";
+    }
+};
+
+class Logger {
+public:
+    void log(const std::string& message) {
+        std::cout << "Log: " << message << '\n';
+    }
+};
+
+int main() {
+    FileReader reader;
+    Logger logger;
+
+    const std::string content = reader.readFile();
+    logger.log("File was read successfully");
+    std::cout << content << '\n';
+}
+```
+
+`FileReader` reads data; `Logger` records messages. A change to logging does not require changing the file-reading class.
+
 **Remember:** One responsibility does not mean one method. Keep closely related methods together.
 
 ---
@@ -81,6 +113,46 @@ classDiagram
 
 `PaymentProcessor` can work with a `PaymentMethod&`. A new payment implementation can then be added without changing the processor.
 
+### C++ example: add payment types through an abstraction
+
+```cpp
+#include <iostream>
+
+class PaymentMethod {
+public:
+    virtual void pay(double amount) = 0;
+    virtual ~PaymentMethod() = default;
+};
+
+class CardPayment : public PaymentMethod {
+public:
+    void pay(double amount) override {
+        std::cout << "Card payment: " << amount << '\n';
+    }
+};
+
+class BankTransfer : public PaymentMethod {
+public:
+    void pay(double amount) override {
+        std::cout << "Bank transfer: " << amount << '\n';
+    }
+};
+
+void processPayment(PaymentMethod& method, double amount) {
+    method.pay(amount);
+}
+
+int main() {
+    CardPayment card;
+    BankTransfer bank;
+
+    processPayment(card, 500.0);
+    processPayment(bank, 750.0);
+}
+```
+
+To add `UpiPayment`, create another class that implements `PaymentMethod`. The `processPayment()` function does not need a new `if` branch.
+
 **Remember:** OCP does not mean never modify code. It means design likely extension points so new variations do not force widespread changes. Inheritance is one option, not the only option.
 
 ---
@@ -114,6 +186,51 @@ classDiagram
 ```
 
 Here, `Bird` contains behavior common to birds. Only birds that can fly belong to `FlyingBird`.
+
+### C++ example: only flying birds expose `fly()`
+
+```cpp
+#include <iostream>
+
+class Bird {
+public:
+    virtual void eat() {
+        std::cout << "Bird is eating\n";
+    }
+    virtual ~Bird() = default;
+};
+
+class FlyingBird : public Bird {
+public:
+    virtual void fly() = 0;
+};
+
+class Sparrow : public FlyingBird {
+public:
+    void fly() override {
+        std::cout << "Sparrow is flying\n";
+    }
+};
+
+class Penguin : public Bird {
+    // A penguin is a Bird, but it is not a FlyingBird.
+};
+
+void feedBird(Bird& bird) {
+    bird.eat();
+}
+
+int main() {
+    Sparrow sparrow;
+    Penguin penguin;
+
+    feedBird(sparrow);
+    feedBird(penguin);
+    sparrow.fly();
+}
+```
+
+Both `Sparrow` and `Penguin` can safely be used wherever a `Bird&` is expected. Only `Sparrow` is given the flying capability.
 
 **Remember:** Successful compilation does not prove LSP. A derived class must also honor the behavior promised by its base class.
 
@@ -150,6 +267,39 @@ classDiagram
 ```
 
 A simple printer implements only `IPrinter`. An all-in-one printer implements the capabilities it actually supports.
+
+### C++ example: implement only supported capabilities
+
+```cpp
+#include <iostream>
+
+class IPrinter {
+public:
+    virtual void print() = 0;
+    virtual ~IPrinter() = default;
+};
+
+class IScanner {
+public:
+    virtual void scan() = 0;
+    virtual ~IScanner() = default;
+};
+
+class SimplePrinter : public IPrinter {
+public:
+    void print() override {
+        std::cout << "Printing\n";
+    }
+};
+
+class AllInOne : public IPrinter, public IScanner {
+public:
+    void print() override { std::cout << "Printing\n"; }
+    void scan() override  { std::cout << "Scanning\n"; }
+};
+```
+
+`SimplePrinter` is not forced to implement `scan()`. `AllInOne` implements both capabilities because it supports both.
 
 **Remember:** An interface describes what an object can do; a concrete class provides how it does it. An interface may contain several closely related methods.
 
@@ -189,6 +339,40 @@ classDiagram
     NotificationService --> IMessageSender
 ```
 
+### C++ example: high-level service depends on an interface
+
+```cpp
+#include <iostream>
+
+class IMessageSender {
+public:
+    virtual void send(const char* message) = 0;
+    virtual ~IMessageSender() = default;
+};
+
+class EmailSender : public IMessageSender {
+public:
+    void send(const char* message) override {
+        std::cout << "Email: " << message << '\n';
+    }
+};
+
+class NotificationService {
+public:
+    void notify(IMessageSender& sender) {
+        sender.send("Your order is ready");
+    }
+};
+
+int main() {
+    EmailSender email;
+    NotificationService service;
+    service.notify(email);
+}
+```
+
+`NotificationService` knows the `IMessageSender` abstraction, not the concrete email implementation. An SMS sender could also implement the same interface.
+
 **Remember:** Depend on an abstraction rather than a specific implementation. DIP is a design principle; dependency injection is one technique that can help apply it.
 
 ---
@@ -216,7 +400,11 @@ classDiagram
     Car *-- Engine : has an
 ```
 
+### C++ example: a car contains an engine
+
 ```cpp
+#include <iostream>
+
 class Engine {
 public:
     void start() {
@@ -269,13 +457,29 @@ classDiagram
     Car --> IEngine : receives
 ```
 
-### Constructor injection example
+### C++ example: constructor injection
 
 ```cpp
+#include <iostream>
+
 class IEngine {
 public:
     virtual void start() = 0;
     virtual ~IEngine() = default;
+};
+
+class PetrolEngine : public IEngine {
+public:
+    void start() override {
+        std::cout << "Petrol engine started\n";
+    }
+};
+
+class ElectricEngine : public IEngine {
+public:
+    void start() override {
+        std::cout << "Electric engine started\n";
+    }
 };
 
 class Car {
@@ -283,16 +487,22 @@ private:
     IEngine& m_engine;
 
 public:
-    explicit Car(IEngine& engine)
-        : m_engine(engine) {}
+    explicit Car(IEngine& engine) : m_engine(engine) {}
 
     void drive() {
         m_engine.start();
+        std::cout << "Car is moving\n";
     }
 };
+
+int main() {
+    ElectricEngine engine;
+    Car car(engine); // Dependency is supplied from outside.
+    car.drive();
+}
 ```
 
-The caller creates the engine object and passes it to the `Car` constructor.
+The caller chooses and creates the engine. `Car` receives it through its constructor instead of creating a particular engine itself. The engine object must outlive the `Car` because the car stores a reference.
 
 ### Common forms of dependency injection
 
@@ -330,6 +540,37 @@ DI can be used without DIP — for example, by injecting a concrete class. Combi
 
 A `FileReader` with `openFile()`, `readFile()`, and `closeFile()` has high cohesion because all three methods support file reading.
 
+### C++ example: keep shopping-cart work together
+
+```cpp
+#include <iostream>
+#include <vector>
+
+class ShoppingCart {
+private:
+    std::vector<double> m_prices;
+
+public:
+    void addItem(double price) {
+        m_prices.push_back(price);
+    }
+
+    double calculateTotal() const {
+        double total = 0.0;
+        for (double price : m_prices) {
+            total += price;
+        }
+        return total;
+    }
+
+    void showTotal() const {
+        std::cout << "Cart total: " << calculateTotal() << '\n';
+    }
+};
+```
+
+Adding items and calculating the cart total are closely related shopping-cart responsibilities, so they fit naturally in the same class.
+
 **Remember:** High cohesion is about how well the contents of one class belong together.
 
 ---
@@ -359,6 +600,46 @@ classDiagram
     IDatabase <|.. MongoDBDatabase
     UserService --> IDatabase
 ```
+
+### C++ example: service uses a database abstraction
+
+```cpp
+#include <iostream>
+
+class IDatabase {
+public:
+    virtual void saveUser() = 0;
+    virtual ~IDatabase() = default;
+};
+
+class MySQLDatabase : public IDatabase {
+public:
+    void saveUser() override {
+        std::cout << "User saved in MySQL\n";
+    }
+};
+
+class UserService {
+private:
+    IDatabase& m_database;
+
+public:
+    explicit UserService(IDatabase& database)
+        : m_database(database) {}
+
+    void registerUser() {
+        m_database.saveUser();
+    }
+};
+
+int main() {
+    MySQLDatabase database;
+    UserService service(database);
+    service.registerUser();
+}
+```
+
+`UserService` does not need to know which database class is being used. This reduces its dependency on a particular implementation.
 
 **Remember:**
 
@@ -402,6 +683,42 @@ classDiagram
 
 A large class is not automatically a God Class. The issue is having too many unrelated responsibilities, not simply having many lines or methods.
 
+### C++ example: split shopping responsibilities
+
+```cpp
+#include <iostream>
+
+class CartManager {
+public:
+    void addProduct() {
+        std::cout << "Product added to cart\n";
+    }
+};
+
+class PricingService {
+public:
+    double calculateTotal(double price, double discount) const {
+        return price - discount;
+    }
+};
+
+class PaymentProcessor {
+public:
+    void processPayment(double amount) {
+        std::cout << "Processing payment: " << amount << '\n';
+    }
+};
+
+class NotificationService {
+public:
+    void sendConfirmation() {
+        std::cout << "Order confirmation sent\n";
+    }
+};
+```
+
+Instead of one `OnlineShoppingSystem` doing everything, each class owns one focused part of the shopping workflow.
+
 **Remember:** Give each class a focused purpose and let the classes collaborate.
 
 ---
@@ -429,6 +746,49 @@ Examples:
 - `Car IS-A Vehicle` → inheritance.
 - `Car HAS-A Engine` → composition.
 - `Developer HAS-A Laptop` → composition.
+
+### C++ example: keep inheritance shallow and compose other parts
+
+```cpp
+#include <iostream>
+
+class Engine {
+public:
+    void start() {
+        std::cout << "Engine started\n";
+    }
+};
+
+class Vehicle {
+public:
+    virtual void move() {
+        std::cout << "Vehicle is moving\n";
+    }
+    virtual ~Vehicle() = default;
+};
+
+class Car : public Vehicle {
+private:
+    Engine m_engine; // Car HAS-A Engine.
+
+public:
+    void start() {
+        m_engine.start();
+    }
+
+    void move() override {
+        std::cout << "Car is moving\n";
+    }
+};
+
+int main() {
+    Car car;
+    car.start();
+    car.move();
+}
+```
+
+`Car` directly derives from `Vehicle`; it does not need a long chain of intermediate classes. Its engine is provided through composition, not inheritance.
 
 **Remember:** Do not eliminate inheritance. Use it when the IS-A relationship and behavioral contract are valid; avoid unnecessary levels.
 
