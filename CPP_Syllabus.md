@@ -717,14 +717,14 @@ Create a SimpleString class with:
 
 #### 📘 What to learn
 
-- [ ] Destructor
-- [ ] Copy constructor
-- [ ] Copy assignment
-- [ ] Resource-owning classes
-- [ ] Double-deletion prevention
-- [ ] Leak prevention
-- [ ] Copy-and-swap introduction
-- [ ] When copying should be disabled
+- [x] Destructor
+- [x] Copy constructor
+- [x] Copy assignment
+- [x] Resource-owning classes
+- [x] Double-deletion prevention
+- [x] Leak prevention
+- [x] Copy-and-swap introduction
+- [x] When copying should be disabled
 
 #### 🧪 Practice
 
