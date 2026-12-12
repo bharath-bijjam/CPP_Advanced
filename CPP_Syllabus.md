@@ -28,8 +28,8 @@ flowchart LR
 
 | Part | Learning focus | Modules / tracks | Completion |
 |---|---|---:|---|
-| **1** | OOP fundamentals — theory first | 10 modules | `0 / 10` |
-| **A** | Practical object-oriented programming | 10 modules | `0 / 10` |
+| **1** | OOP fundamentals — theory first | 10 modules | `10 / 10` |
+| **A** | Practical object-oriented programming | 10 modules | `10 / 10` |
 | **B** | Copy semantics, move semantics, and RAII | 10 modules | `0 / 10` |
 | **C** | Smart pointers and ownership | 11 modules | `0 / 11` |
 | **D** | Beginner, intermediate, and advanced projects | 3 levels + 1 major project | `0 / 4` |
@@ -68,23 +68,23 @@ This part builds the foundation: object design, memory, lifetime, relationships,
 <details>
 <summary>Open topic checklist</summary>
 
-- [ ] What is object-oriented programming?
-- [ ] What is a class?
-- [ ] What is an object?
-- [ ] Object state and behavior
-- [ ] Data members
-- [ ] Member functions
-- [ ] Access specifiers
-  - [ ] public
-  - [ ] private
-  - [ ] protected
-- [ ] Encapsulation
-- [ ] Information hiding
-- [ ] Class invariants
-- [ ] Difference between class and struct
-- [ ] Stack objects and heap objects
-- [ ] Object address and object size
-- [ ] Header and source separation
+- [x] What is object-oriented programming?
+- [x] What is a class?
+- [x] What is an object?
+- [x] Object state and behavior
+- [x] Data members
+- [x] Member functions
+- [x] Access specifiers
+  - [x] public
+  - [x] private
+  - [x] protected
+- [x] Encapsulation
+- [x] Information hiding
+- [x] Class invariants
+- [x] Difference between class and struct
+- [x] Stack objects and heap objects
+- [x] Object address and object size
+- [x] Header and source separation
 
 </details>
 
@@ -93,24 +93,24 @@ This part builds the foundation: object design, memory, lifetime, relationships,
 <details>
 <summary>Open topic checklist</summary>
 
-- [ ] Default constructor
-- [ ] Parameterized constructor
-- [ ] Constructor overloading
-- [ ] Member initializer lists
-- [ ] Initialization versus assignment
-- [ ] Default member initializers
-- [ ] Delegating constructors
-- [ ] explicit constructors
-- [ ] Defaulted constructors
-- [ ] Deleted constructors
-- [ ] Destructor
-- [ ] Constructor execution order
-- [ ] Destructor execution order
-- [ ] Object lifetime
-- [ ] Scope-based destruction
-- [ ] Temporary objects
-- [ ] Static objects
-- [ ] Global objects
+- [x] Default constructor
+- [x] Parameterized constructor
+- [x] Constructor overloading
+- [x] Member initializer lists
+- [x] Initialization versus assignment
+- [x] Default member initializers
+- [x] Delegating constructors
+- [x] explicit constructors
+- [x] Defaulted constructors
+- [x] Deleted constructors
+- [x] Destructor
+- [x] Constructor execution order
+- [x] Destructor execution order
+- [x] Object lifetime
+- [x] Scope-based destruction
+- [x] Temporary objects
+- [x] Static objects
+- [x] Global objects
 
 </details>
 
@@ -119,20 +119,20 @@ This part builds the foundation: object design, memory, lifetime, relationships,
 <details>
 <summary>Open topic checklist</summary>
 
-- [ ] this pointer
-- [ ] Returning *this
-- [ ] Method chaining
-- [ ] Const objects
-- [ ] Const member functions
-- [ ] Const and non-const overloads
-- [ ] Const data members
-- [ ] Mutable data members
-- [ ] Logical constness
-- [ ] Static data members
-- [ ] Static member functions
-- [ ] Inline static members
-- [ ] Object-level state versus class-level state
-- [ ] Const-correct function interfaces
+- [x] this pointer
+- [x] Returning *this
+- [x] Method chaining
+- [x] Const objects
+- [x] Const member functions
+- [x] Const and non-const overloads
+- [x] Const data members
+- [x] Mutable data members
+- [x] Logical constness
+- [x] Static data members
+- [x] Static member functions
+- [x] Inline static members
+- [x] Object-level state versus class-level state
+- [x] Const-correct function interfaces
 
 </details>
 
@@ -141,21 +141,21 @@ This part builds the foundation: object design, memory, lifetime, relationships,
 <details>
 <summary>Open topic checklist</summary>
 
-- [ ] Association
-- [ ] Aggregation
-- [ ] Composition
-- [ ] Dependency
-- [ ] “Has-a” relationship
-- [ ] “Uses-a” relationship
-- [ ] Ownership relationship
-- [ ] Lifetime relationship
-- [ ] Value members
-- [ ] Pointer members
-- [ ] Reference members
-- [ ] Nullable relationships
-- [ ] Forward declarations
-- [ ] Coupling and cohesion
-- [ ] Composition versus inheritance
+- [x] Association
+- [x] Aggregation
+- [x] Composition
+- [x] Dependency
+- [x] “Has-a” relationship
+- [x] “Uses-a” relationship
+- [x] Ownership relationship
+- [x] Lifetime relationship
+- [x] Value members
+- [x] Pointer members
+- [x] Reference members
+- [x] Nullable relationships
+- [x] Forward declarations
+- [x] Coupling and cohesion
+- [x] Composition versus inheritance
 
 </details>
 
@@ -164,25 +164,25 @@ This part builds the foundation: object design, memory, lifetime, relationships,
 <details>
 <summary>Open topic checklist</summary>
 
-- [ ] Base class
-- [ ] Derived class
-- [ ] Public inheritance
-- [ ] Protected inheritance
-- [ ] Private inheritance
-- [ ] “Is-a” relationship
-- [ ] Access control in inheritance
-- [ ] Base-class initialization
-- [ ] Constructor order
-- [ ] Destructor order
-- [ ] Function hiding
-- [ ] Name lookup
-- [ ] using Base::function
-- [ ] Single inheritance
-- [ ] Multilevel inheritance
-- [ ] Hierarchical inheritance
-- [ ] Interface inheritance
-- [ ] Implementation inheritance
-- [ ] When inheritance should not be used
+- [x] Base class
+- [x] Derived class
+- [x] Public inheritance
+- [x] Protected inheritance
+- [x] Private inheritance
+- [x] “Is-a” relationship
+- [x] Access control in inheritance
+- [x] Base-class initialization
+- [x] Constructor order
+- [x] Destructor order
+- [x] Function hiding
+- [x] Name lookup
+- [x] using Base::function
+- [x] Single inheritance
+- [x] Multilevel inheritance
+- [x] Hierarchical inheritance
+- [x] Interface inheritance
+- [x] Implementation inheritance
+- [x] When inheritance should not be used
 
 </details>
 
@@ -191,25 +191,25 @@ This part builds the foundation: object design, memory, lifetime, relationships,
 <details>
 <summary>Open topic checklist</summary>
 
-- [ ] What is polymorphism?
-- [ ] Compile-time polymorphism
-- [ ] Runtime polymorphism
-- [ ] Function overriding
-- [ ] Virtual functions
-- [ ] Dynamic dispatch
-- [ ] Base pointer and base reference
-- [ ] Pure virtual functions
-- [ ] Abstract classes
-- [ ] Interfaces in C++
-- [ ] override
-- [ ] final
-- [ ] Virtual destructors
-- [ ] Polymorphic destruction
-- [ ] Object slicing
-- [ ] Virtual-function table concept
-- [ ] Calling virtual functions in constructors
-- [ ] Calling virtual functions in destructors
-- [ ] Runtime polymorphism costs
+- [x] What is polymorphism?
+- [x] Compile-time polymorphism
+- [x] Runtime polymorphism
+- [x] Function overriding
+- [x] Virtual functions
+- [x] Dynamic dispatch
+- [x] Base pointer and base reference
+- [x] Pure virtual functions
+- [x] Abstract classes
+- [x] Interfaces in C++
+- [x] override
+- [x] final
+- [x] Virtual destructors
+- [x] Polymorphic destruction
+- [x] Object slicing
+- [x] Virtual-function table concept
+- [x] Calling virtual functions in constructors
+- [x] Calling virtual functions in destructors
+- [x] Runtime polymorphism costs
 
 </details>
 
@@ -218,22 +218,22 @@ This part builds the foundation: object design, memory, lifetime, relationships,
 <details>
 <summary>Open topic checklist</summary>
 
-- [ ] Multiple inheritance
-- [ ] Multiple interface inheritance
-- [ ] Ambiguous base members
-- [ ] Diamond problem
-- [ ] Virtual inheritance
-- [ ] Virtual base classes
-- [ ] Constructor order with virtual bases
-- [ ] Upcasting
-- [ ] Downcasting
-- [ ] static_cast
-- [ ] dynamic_cast
-- [ ] const_cast
-- [ ] reinterpret_cast
-- [ ] Runtime Type Information
-- [ ] typeid
-- [ ] When casting indicates poor design
+- [x] Multiple inheritance
+- [x] Multiple interface inheritance
+- [x] Ambiguous base members
+- [x] Diamond problem
+- [x] Virtual inheritance
+- [x] Virtual base classes
+- [x] Constructor order with virtual bases
+- [x] Upcasting
+- [x] Downcasting
+- [x] static_cast
+- [x] dynamic_cast
+- [x] const_cast
+- [x] reinterpret_cast
+- [x] Runtime Type Information
+- [x] typeid
+- [x] When casting indicates poor design
 
 </details>
 
@@ -242,22 +242,22 @@ This part builds the foundation: object design, memory, lifetime, relationships,
 <details>
 <summary>Open topic checklist</summary>
 
-- [ ] Copy constructor
-- [ ] Copy assignment operator
-- [ ] Shallow copy
-- [ ] Deep copy
-- [ ] Move constructor
-- [ ] Move assignment operator
-- [ ] Lvalues and rvalues
-- [ ] Rvalue references
-- [ ] std::move
-- [ ] Moved-from objects
-- [ ] Rule of Three
-- [ ] Rule of Five
-- [ ] Rule of Zero
-- [ ] Copyable objects
-- [ ] Move-only objects
-- [ ] Immovable objects
+- [x] Copy constructor
+- [x] Copy assignment operator
+- [x] Shallow copy
+- [x] Deep copy
+- [x] Move constructor
+- [x] Move assignment operator
+- [x] Lvalues and rvalues
+- [x] Rvalue references
+- [x] std::move
+- [x] Moved-from objects
+- [x] Rule of Three
+- [x] Rule of Five
+- [x] Rule of Zero
+- [x] Copyable objects
+- [x] Move-only objects
+- [x] Immovable objects
 
 </details>
 
@@ -266,22 +266,22 @@ This part builds the foundation: object design, memory, lifetime, relationships,
 <details>
 <summary>Open topic checklist</summary>
 
-- [ ] What is a resource?
-- [ ] Resource acquisition
-- [ ] Resource ownership
-- [ ] Resource release
-- [ ] Resource Acquisition Is Initialization
-- [ ] Scope-based cleanup
-- [ ] Deterministic destruction
-- [ ] Stack unwinding
-- [ ] RAII for memory
-- [ ] RAII for files
-- [ ] RAII for mutexes
-- [ ] RAII for threads
-- [ ] RAII for sockets
-- [ ] RAII for transactions
-- [ ] Exception-safe cleanup
-- [ ] Ownership versus observation
+- [x] What is a resource?
+- [x] Resource acquisition
+- [x] Resource ownership
+- [x] Resource release
+- [x] Resource Acquisition Is Initialization
+- [x] Scope-based cleanup
+- [x] Deterministic destruction
+- [x] Stack unwinding
+- [x] RAII for memory
+- [x] RAII for files
+- [x] RAII for mutexes
+- [x] RAII for threads
+- [x] RAII for sockets
+- [x] RAII for transactions
+- [x] Exception-safe cleanup
+- [x] Ownership versus observation
 
 </details>
 
@@ -290,21 +290,21 @@ This part builds the foundation: object design, memory, lifetime, relationships,
 <details>
 <summary>Open topic checklist</summary>
 
-- [ ] Problems with raw owning pointers
-- [ ] Owning versus non-owning pointers
-- [ ] Exclusive ownership
-- [ ] Shared ownership
-- [ ] Weak observation
-- [ ] std::unique_ptr
-- [ ] std::shared_ptr
-- [ ] std::weak_ptr
-- [ ] Ownership transfer
-- [ ] Reference counting
-- [ ] Control-block concept
-- [ ] Circular ownership
-- [ ] Smart pointers with polymorphism
-- [ ] Smart pointers and thread safety
-- [ ] Choosing the correct pointer type
+- [x] Problems with raw owning pointers
+- [x] Owning versus non-owning pointers
+- [x] Exclusive ownership
+- [x] Shared ownership
+- [x] Weak observation
+- [x] std::unique_ptr
+- [x] std::shared_ptr
+- [x] std::weak_ptr
+- [x] Ownership transfer
+- [x] Reference counting
+- [x] Control-block concept
+- [x] Circular ownership
+- [x] Smart pointers with polymorphism
+- [x] Smart pointers and thread safety
+- [x] Choosing the correct pointer type
 
 </details>
 
@@ -320,27 +320,27 @@ Turn the OOP concepts into working C++ classes and small systems. Complete both 
 
 #### 📘 What to learn
 
-- [ ] Class declaration and definition
-- [ ] Creating objects
-- [ ] Data members and member functions
-- [ ] Access specifiers
-- [ ] Encapsulation
-- [ ] Class invariants
-- [ ] Header and source separation
+- [x] Class declaration and definition
+- [x] Creating objects
+- [x] Data members and member functions
+- [x] Access specifiers
+- [x] Encapsulation
+- [x] Class invariants
+- [x] Header and source separation
 
 #### 🧪 Practice
 
-- [ ] Create an Employee class
-- [ ] Add ID, name, department and salary
-- [ ] Validate salary
-- [ ] Separate declaration and implementation
+- [x] Create an Employee class
+- [x] Add ID, name, department and salary
+- [x] Validate salary
+- [x] Separate declaration and implementation
 
 #### 🏁 Homework
 
-- [ ] Create a BankAccount class
-- [ ] Add deposit and withdrawal
-- [ ] Prevent invalid operations
-- [ ] Use separate .hpp, .cpp and main.cpp files
+- [x] Create a BankAccount class
+- [x] Add deposit and withdrawal
+- [x] Prevent invalid operations
+- [x] Use separate .hpp, .cpp and main.cpp files
 
 </details>
 
@@ -351,28 +351,28 @@ Turn the OOP concepts into working C++ classes and small systems. Complete both 
 
 #### 📘 What to learn
 
-- [ ] Default constructor
-- [ ] Parameterized constructor
-- [ ] Constructor overloading
-- [ ] Member initializer lists
-- [ ] Delegating constructors
-- [ ] explicit
-- [ ] Defaulted and deleted constructors
-- [ ] Member initialization order
+- [x] Default constructor
+- [x] Parameterized constructor
+- [x] Constructor overloading
+- [x] Member initializer lists
+- [x] Delegating constructors
+- [x] explicit
+- [x] Defaulted and deleted constructors
+- [x] Member initialization order
 
 #### 🧪 Practice
 
-- [ ] Create a Rectangle class
-- [ ] Add default and parameterized constructors
-- [ ] Use constructor delegation
-- [ ] Validate dimensions
+- [x] Create a Rectangle class
+- [x] Add default and parameterized constructors
+- [x] Use constructor delegation
+- [x] Validate dimensions
 
 #### 🏁 Homework
 
-- [ ] Create a DatabaseConfig class
-- [ ] Add host, port, timeout and retry count
-- [ ] Provide default and custom configurations
-- [ ] Prevent invalid configuration objects
+- [x] Create a DatabaseConfig class
+- [x] Add host, port, timeout and retry count
+- [x] Provide default and custom configurations
+- [x] Prevent invalid configuration objects
 
 </details>
 
@@ -383,29 +383,29 @@ Turn the OOP concepts into working C++ classes and small systems. Complete both 
 
 #### 📘 What to learn
 
-- [ ] Destructor syntax
-- [ ] Scope-based destruction
-- [ ] Local, static and dynamic object lifetime
-- [ ] Member destruction order
-- [ ] Temporary objects
-- [ ] Dangling pointers and references
-- [ ] Memory leaks
-- [ ] Double deletion
-- [ ] Use-after-free
+- [x] Destructor syntax
+- [x] Scope-based destruction
+- [x] Local, static and dynamic object lifetime
+- [x] Member destruction order
+- [x] Temporary objects
+- [x] Dangling pointers and references
+- [x] Memory leaks
+- [x] Double deletion
+- [x] Use-after-free
 
 #### 🧪 Practice
 
-- [ ] Create a Trace class
-- [ ] Print constructor and destructor calls
-- [ ] Test nested scopes and arrays of objects
+- [x] Create a Trace class
+- [x] Print constructor and destructor calls
+- [x] Test nested scopes and arrays of objects
 
 #### 🏁 Homework
 
-- [ ] Create a DynamicBuffer class
-- [ ] Allocate an integer array
-- [ ] Release memory in the destructor
-- [ ] Add indexed read and write operations
-- [ ] Demonstrate the problem caused by default copying
+- [x] Create a DynamicBuffer class
+- [x] Allocate an integer array
+- [x] Release memory in the destructor
+- [x] Add indexed read and write operations
+- [x] Demonstrate the problem caused by default copying
 
 </details>
 
@@ -416,28 +416,28 @@ Turn the OOP concepts into working C++ classes and small systems. Complete both 
 
 #### 📘 What to learn
 
-- [ ] this pointer
-- [ ] Returning *this
-- [ ] Method chaining
-- [ ] Const member functions
-- [ ] Const overloads
-- [ ] Mutable members
-- [ ] Static data members
-- [ ] Static member functions
-- [ ] Inline static members
+- [x] this pointer
+- [x] Returning *this
+- [x] Method chaining
+- [x] Const member functions
+- [x] Const overloads
+- [x] Mutable members
+- [x] Static data members
+- [x] Static member functions
+- [x] Inline static members
 
 #### 🧪 Practice
 
-- [ ] Create a chainable Counter class
-- [ ] Track live objects using a static member
-- [ ] Add const query functions
+- [x] Create a chainable Counter class
+- [x] Track live objects using a static member
+- [x] Add const query functions
 
 #### 🏁 Homework
 
-- [ ] Create a ConnectionConfig class
-- [ ] Give every object a unique ID
-- [ ] Track live and total-created objects
-- [ ] Add const and non-const access functions
+- [x] Create a ConnectionConfig class
+- [x] Give every object a unique ID
+- [x] Track live and total-created objects
+- [x] Add const and non-const access functions
 
 </details>
 
@@ -448,29 +448,29 @@ Turn the OOP concepts into working C++ classes and small systems. Complete both 
 
 #### 📘 What to learn
 
-- [ ] Association
-- [ ] Aggregation
-- [ ] Composition
-- [ ] Dependency
-- [ ] Ownership
-- [ ] Value, pointer and reference members
-- [ ] Composition versus inheritance
-- [ ] Forward declarations
+- [x] Association
+- [x] Aggregation
+- [x] Composition
+- [x] Dependency
+- [x] Ownership
+- [x] Value, pointer and reference members
+- [x] Composition versus inheritance
+- [x] Forward declarations
 
 #### 🧪 Practice
 
-- [ ] Create Engine and Car
-- [ ] Make Car own its Engine
-- [ ] Create Employee containing an Address
+- [x] Create Engine and Car
+- [x] Make Car own its Engine
+- [x] Create Employee containing an Address
 
 #### 🏁 Homework
 
 **Build an order model using:**
-- [ ] Customer
-- [ ] Address
-- [ ] Product
-- [ ] OrderItem
-- [ ] Order
+- [x] Customer
+- [x] Address
+- [x] Product
+- [x] OrderItem
+- [x] Order
 Document the owner of every object.
 
 </details>
@@ -482,14 +482,14 @@ Document the owner of every object.
 
 #### 📘 What to learn
 
-- [ ] Base and derived classes
-- [ ] Public inheritance
-- [ ] Protected members
-- [ ] Base-class initialization
-- [ ] Construction and destruction order
-- [ ] Function hiding
-- [ ] using declarations
-- [ ] Inheritance versus composition
+- [x] Base and derived classes
+- [x] Public inheritance
+- [x] Protected members
+- [x] Base-class initialization
+- [x] Construction and destruction order
+- [x] Function hiding
+- [x] using declarations
+- [x] Inheritance versus composition
 
 #### 🧪 Practice
 
@@ -510,9 +510,9 @@ Account
 ├── CurrentAccount
 └── FixedDepositAccount
 ```
-- [ ] Keep common state in Account
-- [ ] Add specialized behavior
-- [ ] Demonstrate construction and destruction order
+- [x] Keep common state in Account
+- [x] Add specialized behavior
+- [x] Demonstrate construction and destruction order
 
 </details>
 
@@ -523,16 +523,16 @@ Account
 
 #### 📘 What to learn
 
-- [ ] Virtual functions
-- [ ] Function overriding
-- [ ] Dynamic dispatch
-- [ ] Abstract classes
-- [ ] Pure virtual functions
-- [ ] override
-- [ ] final
-- [ ] Virtual destructors
-- [ ] Object slicing
-- [ ] Base pointers and references
+- [x] Virtual functions
+- [x] Function overriding
+- [x] Dynamic dispatch
+- [x] Abstract classes
+- [x] Pure virtual functions
+- [x] override
+- [x] final
+- [x] Virtual destructors
+- [x] Object slicing
+- [x] Base pointers and references
 
 #### 🧪 Practice
 
@@ -553,10 +553,10 @@ FileProcessor
 ├── CsvProcessor
 └── BinaryProcessor
 ```
-- [ ] Use an abstract base class
-- [ ] Process through base references
-- [ ] Prevent object slicing
-- [ ] Provide a virtual destructor
+- [x] Use an abstract base class
+- [x] Process through base references
+- [x] Prevent object slicing
+- [x] Provide a virtual destructor
 
 </details>
 
@@ -567,13 +567,13 @@ FileProcessor
 
 #### 📘 What to learn
 
-- [ ] Multiple inheritance
-- [ ] Pure interface inheritance
-- [ ] Ambiguous members
-- [ ] Diamond inheritance
-- [ ] Virtual inheritance
-- [ ] Interface segregation
-- [ ] Composition alternative
+- [x] Multiple inheritance
+- [x] Pure interface inheritance
+- [x] Ambiguous members
+- [x] Diamond inheritance
+- [x] Virtual inheritance
+- [x] Interface segregation
+- [x] Composition alternative
 
 #### 🧪 Practice
 
@@ -584,10 +584,10 @@ Implement both interfaces in a Report class.
 
 #### 🏁 Homework
 
-- [ ] Create a diamond hierarchy
-- [ ] Resolve it using virtual inheritance
-- [ ] Redesign the same hierarchy using composition
-- [ ] Compare both designs
+- [x] Create a diamond hierarchy
+- [x] Resolve it using virtual inheritance
+- [x] Redesign the same hierarchy using composition
+- [x] Compare both designs
 
 </details>
 
@@ -598,33 +598,33 @@ Implement both interfaces in a Report class.
 
 #### 📘 What to learn
 
-- [ ] Member and non-member operators
-- [ ] Arithmetic operators
-- [ ] Comparison operators
-- [ ] Compound assignment
-- [ ] Stream operators
-- [ ] Subscript operator
-- [ ] Function-call operator
-- [ ] Prefix and postfix operators
-- [ ] Conversion operators
+- [x] Member and non-member operators
+- [x] Arithmetic operators
+- [x] Comparison operators
+- [x] Compound assignment
+- [x] Stream operators
+- [x] Subscript operator
+- [x] Function-call operator
+- [x] Prefix and postfix operators
+- [x] Conversion operators
 
 #### 🧪 Practice
 
 Create a Money class supporting:
-- [ ] Addition
-- [ ] Subtraction
-- [ ] Equality
-- [ ] Ordering
-- [ ] Stream output
+- [x] Addition
+- [x] Subtraction
+- [x] Equality
+- [x] Ordering
+- [x] Stream output
 
 #### 🏁 Homework
 
 Create a Matrix2x2 class supporting:
-- [ ] Addition
-- [ ] Multiplication
-- [ ] Equality
-- [ ] Indexed access
-- [ ] Stream output
+- [x] Addition
+- [x] Multiplication
+- [x] Equality
+- [x] Indexed access
+- [x] Stream output
 
 </details>
 
@@ -635,37 +635,37 @@ Create a Matrix2x2 class supporting:
 
 #### 📘 What to learn
 
-- [ ] Single Responsibility Principle
-- [ ] Open/Closed Principle
-- [ ] Liskov Substitution Principle
-- [ ] Interface Segregation Principle
-- [ ] Dependency Inversion Principle
-- [ ] Composition over inheritance
-- [ ] Dependency injection
-- [ ] High cohesion
-- [ ] Low coupling
-- [ ] Avoiding God classes
-- [ ] Avoiding deep inheritance
+- [x] Single Responsibility Principle
+- [x] Open/Closed Principle
+- [x] Liskov Substitution Principle
+- [x] Interface Segregation Principle
+- [x] Dependency Inversion Principle
+- [x] Composition over inheritance
+- [x] Dependency injection
+- [x] High cohesion
+- [x] Low coupling
+- [x] Avoiding God classes
+- [x] Avoiding deep inheritance
 
 #### 🧪 Practice
 
 Split a single file-processing class into:
-- [ ] File reader
-- [ ] Parser
-- [ ] Validator
-- [ ] Processor
-- [ ] Output writer
-- [ ] Logger
+- [x] File reader
+- [x] Parser
+- [x] Validator
+- [x] Processor
+- [x] Output writer
+- [x] Logger
 
 #### 🏁 Homework
 
 Design a payment-processing system using:
-- [ ] PaymentMethod
-- [ ] CardPayment
-- [ ] BankTransfer
-- [ ] PaymentValidator
-- [ ] PaymentProcessor
-- [ ] AuditLogger
+- [x] PaymentMethod
+- [x] CardPayment
+- [x] BankTransfer
+- [x] PaymentValidator
+- [x] PaymentProcessor
+- [x] AuditLogger
 Apply practical SOLID principles.
 
 </details>
