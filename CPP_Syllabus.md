@@ -682,31 +682,31 @@ Learn how objects copy and move, how resources are owned, and how RAII provides 
 
 #### 📘 What to learn
 
-- [ ] Copy initialization
-- [ ] Copy constructor
-- [ ] Copy assignment
-- [ ] Construction versus assignment
-- [ ] Compiler-generated copying
-- [ ] Member-wise copying
-- [ ] Shallow copy
-- [ ] Deep copy
-- [ ] Self-assignment
-- [ ] Deleted copying
+- [x] Copy initialization
+- [x] Copy constructor
+- [x] Copy assignment
+- [x] Construction versus assignment
+- [x] Compiler-generated copying
+- [x] Member-wise copying
+- [x] Shallow copy
+- [x] Deep copy
+- [x] Self-assignment
+- [x] Deleted copying
 
 #### 🧪 Practice
 
-- [ ] Add deep copying to DynamicBuffer
-- [ ] Log copy constructor and copy assignment calls
-- [ ] Test copying empty and non-empty buffers
+- [x] Add deep copying to DynamicBuffer
+- [x] Log copy constructor and copy assignment calls
+- [x] Test copying empty and non-empty buffers
 
 #### 🏁 Homework
 
 Create a SimpleString class with:
-- [ ] Dynamic character storage
-- [ ] Deep-copy constructor
-- [ ] Deep-copy assignment
-- [ ] Indexed access
-- [ ] Independent copied objects
+- [x] Dynamic character storage
+- [x] Deep-copy constructor
+- [x] Deep-copy assignment
+- [x] Indexed access
+- [x] Independent copied objects
 
 </details>
 
