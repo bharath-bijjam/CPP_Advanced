@@ -729,18 +729,18 @@ Create a SimpleString class with:
 #### 🧪 Practice
 
 Apply the Rule of Three to:
-- [ ] Dynamic integer buffer
-- [ ] C-style string wrapper
-- [ ] Dynamic matrix
+- [x] Dynamic integer buffer
+- [x] C-style string wrapper
+- [x] Dynamic matrix
 
 #### 🏁 Homework
 
 Create an Image class containing:
-- [ ] Width and height
-- [ ] Dynamic pixel storage
-- [ ] Deep-copy constructor
-- [ ] Deep-copy assignment
-- [ ] Destructor
+- [x] Width and height
+- [x] Dynamic pixel storage
+- [x] Deep-copy constructor
+- [x] Deep-copy assignment
+- [x] Destructor
 
 </details>
 
