@@ -751,31 +751,31 @@ Create an Image class containing:
 
 #### 📘 What to learn
 
-- [ ] Lvalues
-- [ ] Rvalues
-- [ ] Lvalue references
-- [ ] Const lvalue references
-- [ ] Rvalue references
-- [ ] Temporary objects
-- [ ] Reference binding
-- [ ] Lifetime extension
-- [ ] Named rvalue references
-- [ ] std::move
+- [x] Lvalues
+- [x] Rvalues
+- [x] Lvalue references
+- [x] Const lvalue references
+- [x] Rvalue references
+- [x] Temporary objects
+- [x] Reference binding
+- [x] Lifetime extension
+- [x] Named rvalue references
+- [x] std::move
 
 #### 🧪 Practice
 
 Create overloads accepting:
-- [ ] T&
-- [ ] const T&
-- [ ] T&&
+- [x] T&
+- [x] const T&
+- [x] T&&
 Call them using named objects, const objects and temporary objects.
 
 #### 🏁 Homework
 
-- [ ] Predict overload selection for different expressions
-- [ ] Verify the results
-- [ ] Demonstrate temporary lifetime extension
-- [ ] Demonstrate one dangling-reference problem
+- [x] Predict overload selection for different expressions
+- [x] Verify the results
+- [x] Demonstrate temporary lifetime extension
+- [x] Demonstrate one dangling-reference problem
 
 </details>
 
