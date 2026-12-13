@@ -51,17 +51,8 @@ flowchart TD
 A useful mental model: **every owning object must know exactly which
 resource it owns and must release that resource exactly once.**
 
-```{=html}
 <details>
-```
-```{=html}
-<summary>
-```
-`<strong>`{=html}Simple example --- why the Rule of Three
-matters`</strong>`{=html}
-```{=html}
-</summary>
-```
+<summary><strong>Simple example --- why the Rule of Three matters</strong></summary>
 ``` cpp
 class Buffer
 {
@@ -100,9 +91,7 @@ That is undefined behavior.
 The destructor alone is therefore not enough. The class also needs
 correct copying semantics---or it must prohibit copying.
 
-```{=html}
 </details>
-```
 
 ------------------------------------------------------------------------
 
@@ -211,17 +200,8 @@ sequenceDiagram
     M->>A: Destructor
 ```
 
-```{=html}
 <details>
-```
-```{=html}
-<summary>
-```
-`<strong>`{=html}Easy example --- a class that owns an
-array`</strong>`{=html}
-```{=html}
-</summary>
-```
+<summary><strong>Easy example --- a class that owns an array</strong></summary>
 ``` cpp
 #include <iostream>
 
@@ -257,9 +237,7 @@ releases the array.
 In modern C++, prefer `std::vector<int>` for this kind of ownership. It
 manages the array automatically.
 
-```{=html}
 </details>
-```
 
 ------------------------------------------------------------------------
 
@@ -316,17 +294,8 @@ flowchart TD
     M1 -. "separate allocation" .- M2
 ```
 
-```{=html}
 <details>
-```
-```{=html}
-<summary>
-```
-`<strong>`{=html}Easy example --- deep-copy
-constructor`</strong>`{=html}
-```{=html}
-</summary>
-```
+<summary><strong>Easy example --- deep-copy constructor</strong></summary>
 ``` cpp
 #include <algorithm>
 #include <iostream>
@@ -370,9 +339,7 @@ containing the same values. For an empty source, it remains empty.
 The important property is independence: changing one buffer's elements
 does not change the other's elements.
 
-```{=html}
 </details>
-```
 
 ------------------------------------------------------------------------
 
@@ -401,18 +368,18 @@ with a copy of `first`.
 
 ### Copy construction vs copy assignment
 
-  -----------------------------------------------------------------------
-  Copy construction                   Copy assignment
-  ----------------------------------- -----------------------------------
-  Creates a new object                Updates an existing object
+  ---------------------------------------------------------------------
+  Copy construction                  Copy assignment
+  ---------------------------------- ----------------------------------
+  Creates a new object               Updates an existing object
 
-  `Buffer b = a;`                     `b = a;`
+  `Buffer b = a;`                    `b = a;`
 
-  Copy constructor runs               Copy-assignment operator runs
+  Copy constructor runs              Copy-assignment operator runs
 
-  No old destination resource to      Existing destination resource may
-  replace                             need releasing
-  -----------------------------------------------------------------------
+  No old destination resource to     Existing destination resource may
+  replace                            need releasing
+  ---------------------------------------------------------------------
 
 ### Safe assignment sequence
 
@@ -428,16 +395,8 @@ A manually managed resource needs careful handling:
 Why allocate before deleting? If allocation fails, the destination still
 owns its original resource.
 
-```{=html}
 <details>
-```
-```{=html}
-<summary>
-```
-`<strong>`{=html}Easy example --- safe copy assignment`</strong>`{=html}
-```{=html}
-</summary>
-```
+<summary><strong>Easy example --- safe copy assignment</strong></summary>
 ``` cpp
 #include <algorithm>
 
@@ -503,9 +462,7 @@ This example demonstrates the core safety sequence. It handles
 self-assignment and leaves the old destination data intact if the new
 allocation throws.
 
-```{=html}
 </details>
-```
 
 ------------------------------------------------------------------------
 
@@ -546,17 +503,8 @@ behavior.
 This is one reason modern C++ encourages using standard library
 resource-managing types instead of directly managing raw resources.
 
-```{=html}
 <details>
-```
-```{=html}
-<summary>
-```
-`<strong>`{=html}Easy example --- direct ownership vs delegated
-ownership`</strong>`{=html}
-```{=html}
-</summary>
-```
+<summary><strong>Easy example --- direct ownership vs delegated ownership</strong></summary>
 **Direct raw-pointer ownership:**
 
 ``` cpp
@@ -603,9 +551,7 @@ public:
 
 The second class delegates memory ownership to `std::vector`.
 
-```{=html}
 </details>
-```
 
 ------------------------------------------------------------------------
 
@@ -654,17 +600,8 @@ Setting one pointer to `nullptr` after deletion can prevent accidental
 reuse through that pointer, but it does not repair other aliases that
 still contain the old address.
 
-```{=html}
 <details>
-```
-```{=html}
-<summary>
-```
-`<strong>`{=html}Easy example --- safe independent
-copies`</strong>`{=html}
-```{=html}
-</summary>
-```
+<summary><strong>Easy example --- safe independent copies</strong></summary>
 ``` cpp
 #include <iostream>
 
@@ -708,9 +645,7 @@ int main()
 The copy constructor allocates a separate integer. Each object therefore
 releases its own allocation.
 
-```{=html}
 </details>
-```
 
 ------------------------------------------------------------------------
 
@@ -735,17 +670,18 @@ The first allocation is leaked because its address was overwritten.
 
 ### Leak vs double deletion vs dangling pointer
 
-  -----------------------------------------------------------------------
-  Problem                             Meaning
-  ----------------------------------- -----------------------------------
-  Memory leak                         Allocated resource is not released
+  ---------------------------------------------------------------------
+  Problem                            Meaning
+  ---------------------------------- ----------------------------------
+  Memory leak                        Allocated resource is not released
 
-  Double deletion                     Same allocation is released more
-                                      than once
+  Double deletion                    Same allocation is released more
+                                     than once
 
-  Dangling pointer                    Pointer refers to an object or
-                                      allocation whose lifetime has ended
-  -----------------------------------------------------------------------
+  Dangling pointer                   Pointer refers to an object or
+                                     allocation whose lifetime has
+                                     ended
+  ---------------------------------------------------------------------
 
 ### How to prevent leaks
 
@@ -757,17 +693,8 @@ The first allocation is leaked because its address was overwritten.
 -   In copy assignment, prepare replacement data safely before releasing
     the old resource.
 
-```{=html}
 <details>
-```
-```{=html}
-<summary>
-```
-`<strong>`{=html}Easy example --- raw allocation vs
-RAII`</strong>`{=html}
-```{=html}
-</summary>
-```
+<summary><strong>Easy example --- raw allocation vs RAII</strong></summary>
 **Manual management:**
 
 ``` cpp
@@ -801,9 +728,7 @@ void process()
 The vector's destructor releases its allocation, including when the
 function exits early or stack unwinding occurs.
 
-```{=html}
 </details>
-```
 
 ------------------------------------------------------------------------
 
@@ -851,16 +776,8 @@ not yet been modified. A properly implemented `swap` should be
 `noexcept`, so exchanging the resources does not introduce another
 failure point.
 
-```{=html}
 <details>
-```
-```{=html}
-<summary>
-```
-`<strong>`{=html}Easy example --- copy-and-swap Buffer`</strong>`{=html}
-```{=html}
-</summary>
-```
+<summary><strong>Easy example --- copy-and-swap Buffer</strong></summary>
 ``` cpp
 #include <algorithm>
 
@@ -921,9 +838,7 @@ valid, and the temporary releases the old allocation.
 copy and allocation. Copy-and-swap is clear and robust, but it is not
 automatically the fastest possible assignment implementation.
 
-```{=html}
 </details>
-```
 
 ------------------------------------------------------------------------
 
@@ -950,17 +865,8 @@ ClassName& operator=(const ClassName&) = delete;
 
 These declarations prevent copy construction and copy assignment.
 
-```{=html}
 <details>
-```
-```{=html}
-<summary>
-```
-`<strong>`{=html}Easy example --- non-copyable
-connection`</strong>`{=html}
-```{=html}
-</summary>
-```
+<summary><strong>Easy example --- non-copyable connection</strong></summary>
 ``` cpp
 #include <iostream>
 
@@ -994,9 +900,7 @@ int main()
 The class explicitly says that its connection must not be duplicated
 through copying.
 
-```{=html}
 </details>
-```
 ### Copying and moving are separate capabilities
 
 Deleting copy operations does **not** mean moving must also be disabled.
@@ -1020,17 +924,8 @@ Also remember:
 Here is a compact example combining a destructor, deep-copy constructor,
 and safe copy assignment.
 
-```{=html}
 <details>
-```
-```{=html}
-<summary>
-```
-`<strong>`{=html}Complete example --- DynamicBuffer using the Rule of
-Three`</strong>`{=html}
-```{=html}
-</summary>
-```
+<summary><strong>Complete example --- DynamicBuffer using the Rule of Three</strong></summary>
 ``` cpp
 #include <algorithm>
 #include <iostream>
@@ -1154,9 +1049,7 @@ int main()
 -   Each object's destructor releases its own allocation.
 -   Empty buffers are represented by `nullptr` and size `0`.
 
-```{=html}
 </details>
-```
 
 ------------------------------------------------------------------------
 
@@ -1198,18 +1091,18 @@ int main()
 
 The Rule of Three is about **resource ownership and object lifetime**.
 
-  -----------------------------------------------------------------------
-  Special member                      Responsibility
-  ----------------------------------- -----------------------------------
-  Destructor                          Release the resource owned by this
-                                      object
+  ---------------------------------------------------------------------
+  Special member                     Responsibility
+  ---------------------------------- ----------------------------------
+  Destructor                         Release the resource owned by this
+                                     object
 
-  Copy constructor                    Create a new object with its own
-                                      appropriate copy of the resource
+  Copy constructor                   Create a new object with its own
+                                     appropriate copy of the resource
 
-  Copy-assignment operator            Safely replace an existing object's
-                                      resource and state
-  -----------------------------------------------------------------------
+  Copy-assignment operator           Safely replace an existing
+                                     object's resource and state
+  ---------------------------------------------------------------------
 
 Keep these ideas in mind:
 
