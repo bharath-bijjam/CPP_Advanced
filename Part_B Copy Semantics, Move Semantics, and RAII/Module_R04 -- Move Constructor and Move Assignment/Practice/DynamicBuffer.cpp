@@ -9,6 +9,7 @@ private:
 public:
     DynamicBuffer(int p_size)
     {
+        
         if (p_size > 0)
         {
             m_size = p_size;
