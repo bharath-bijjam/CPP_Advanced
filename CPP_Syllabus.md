@@ -807,12 +807,12 @@ Add move operations to DynamicBuffer.
 #### 🏁 Homework
 
 Create a move-only FileHandle:
-- [ ] Open file in constructor
-- [ ] Close file in destructor
-- [ ] Delete copying
-- [ ] Support move construction
-- [ ] Support move assignment
-- [ ] Provide an empty moved-from state
+- [x] Open file in constructor
+- [x] Close file in destructor
+- [x] Delete copying
+- [x] Support move construction
+- [x] Support move assignment
+- [x] Provide an empty moved-from state
 
 </details>
 
