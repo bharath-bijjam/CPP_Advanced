@@ -786,23 +786,23 @@ Call them using named objects, const objects and temporary objects.
 
 #### 📘 What to learn
 
-- [ ] Motivation for moving
-- [ ] Move constructor
-- [ ] Move assignment
-- [ ] Resource transfer
-- [ ] std::move
-- [ ] Moved-from state
-- [ ] Move-only types
-- [ ] Moving from empty objects
-- [ ] Moving into non-empty objects
-- [ ] Self-move considerations
+- [x] Motivation for moving
+- [x] Move constructor
+- [x] Move assignment
+- [x] Resource transfer
+- [x] std::move
+- [x] Moved-from state
+- [x] Move-only types
+- [x] Moving from empty objects
+- [x] Moving into non-empty objects
+- [x] Self-move considerations
 
 #### 🧪 Practice
 
 Add move operations to DynamicBuffer.
-- [ ] Transfer the buffer pointer
-- [ ] Reset the source
-- [ ] Log all copy and move operations
+- [x] Transfer the buffer pointer
+- [x] Reset the source
+- [x] Log all copy and move operations
 
 #### 🏁 Homework
 
