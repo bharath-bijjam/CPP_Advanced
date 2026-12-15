@@ -855,7 +855,7 @@ Upgrade the Image class:
 
 #### 📘 What to learn
 
-- [ ] Destructor
+- [x] Destructor
 - [ ] Copy constructor
 - [ ] Copy assignment
 - [ ] Move constructor
