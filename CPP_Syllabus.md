@@ -856,33 +856,33 @@ Upgrade the Image class:
 #### 📘 What to learn
 
 - [x] Destructor
-- [ ] Copy constructor
-- [ ] Copy assignment
-- [ ] Move constructor
-- [ ] Move assignment
-- [ ] Coordinating special member functions
-- [ ] Copyable and movable classes
-- [ ] Move-only classes
-- [ ] Immovable classes
-- [ ] Defaulted and deleted operations
+- [x] Copy constructor
+- [x] Copy assignment
+- [x] Move constructor
+- [x] Move assignment
+- [x] Coordinating special member functions
+- [x] Copyable and movable classes
+- [x] Move-only classes
+- [x] Immovable classes
+- [x] Defaulted and deleted operations
 
 #### 🧪 Practice
 
 Implement all five special members for:
-- [ ] DynamicBuffer
-- [ ] SimpleString
-- [ ] Image
+- [x] DynamicBuffer
+- [x] SimpleString
+- [x] Image
 
 #### 🏁 Homework
 
 Create a PacketBuffer:
-- [ ] Dynamic byte storage
-- [ ] Size and capacity
-- [ ] Deep copying
-- [ ] Efficient moving
-- [ ] Reset operation
-- [ ] Empty state
-- [ ] Non-throwing swap
+- [x] Dynamic byte storage
+- [x] Size and capacity
+- [x] Deep copying
+- [x] Efficient moving
+- [x] Reset operation
+- [x] Empty state
+- [x] Non-throwing swap
 
 </details>
 

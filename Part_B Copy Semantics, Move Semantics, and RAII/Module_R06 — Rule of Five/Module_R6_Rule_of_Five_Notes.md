@@ -1769,16 +1769,16 @@ MOVE ASSIGNMENT
 
 ### Module completion checklist
 
-- [ ] I can explain shallow copy versus deep copy.
-- [ ] I can explain why copy construction differs from copy assignment.
-- [ ] I can explain why move construction differs from move assignment.
-- [ ] I can implement all five special members for a raw owning pointer.
-- [ ] I can explain a valid moved-from state.
-- [ ] I can implement copy assignment with copy-and-swap.
-- [ ] I can implement a truthful `noexcept` move and `swap`.
-- [ ] I understand copyable/movable, move-only, and immovable classes.
-- [ ] I understand when `= default` and `= delete` are appropriate.
-- [ ] I can complete the `PacketBuffer` homework and test all ownership cases.
+- [x] I can explain shallow copy versus deep copy.
+- [x] I can explain why copy construction differs from copy assignment.
+- [x] I can explain why move construction differs from move assignment.
+- [x] I can implement all five special members for a raw owning pointer.
+- [x] I can explain a valid moved-from state.
+- [x] I can implement copy assignment with copy-and-swap.
+- [x] I can implement a truthful `noexcept` move and `swap`.
+- [x] I understand copyable/movable, move-only, and immovable classes.
+- [x] I understand when `= default` and `= delete` are appropriate.
+- [x] I can complete the `PacketBuffer` homework and test all ownership cases.
 
 **Recommended order of study:** Sections 1–8 first, then implement `DynamicBuffer` yourself, then `SimpleString`, then `Image`, and finally attempt `PacketBuffer` without looking at its reference solution. Use the reference code only after you have made a genuine attempt.
 
