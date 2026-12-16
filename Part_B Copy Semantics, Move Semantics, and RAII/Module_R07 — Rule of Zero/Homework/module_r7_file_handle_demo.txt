@@ -1,0 +1,1 @@
+This file is owned by file1 initially.

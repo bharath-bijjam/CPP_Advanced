@@ -1,0 +1,2 @@
+Logger created.
+Logger ownership moved to logger2.
