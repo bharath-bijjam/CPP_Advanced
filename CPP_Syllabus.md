@@ -893,32 +893,32 @@ Create a PacketBuffer:
 
 #### 📘 What to learn
 
-- [ ] Resource-managing member types
-- [ ] Compiler-generated special members
-- [ ] Avoiding manual resource management
-- [ ] Defaulted operations
-- [ ] Deleted operations
-- [ ] Value semantics
-- [ ] Rule of Zero versus Rule of Five
-- [ ] Separating business logic from resource management
+- [x] Resource-managing member types
+- [x] Compiler-generated special members
+- [x] Avoiding manual resource management
+- [x] Defaulted operations
+- [x] Deleted operations
+- [x] Value semantics
+- [x] Rule of Zero versus Rule of Five
+- [x] Separating business logic from resource management
 
 #### 🧪 Practice
 
-- [ ] Refactor a manually managed class
-- [ ] Replace raw ownership with resource-managing members
-- [ ] Remove unnecessary special member functions
+- [x] Refactor a manually managed class
+- [x] Replace raw ownership with resource-managing members
+- [x] Remove unnecessary special member functions
 
 #### 🏁 Homework
 
 Classify these types as copyable, move-only, immovable or Rule of Zero:
-- [ ] Customer
-- [ ] Configuration
-- [ ] File handle
-- [ ] Mutex wrapper
-- [ ] Network connection
-- [ ] Message
-- [ ] Logger
-- [ ] Database transaction
+- [x] Customer
+- [x] Configuration
+- [x] File handle
+- [x] Mutex wrapper
+- [x] Network connection
+- [x] Message
+- [x] Logger
+- [x] Database transaction
 
 </details>
 
