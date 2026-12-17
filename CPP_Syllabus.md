@@ -929,17 +929,17 @@ Classify these types as copyable, move-only, immovable or Rule of Zero:
 
 #### 📘 What to learn
 
-- [ ] Resource acquisition
-- [ ] Resource ownership
-- [ ] Scope-based cleanup
-- [ ] Deterministic destruction
-- [ ] Stack unwinding
-- [ ] RAII for memory
-- [ ] RAII for files
-- [ ] RAII for mutexes
-- [ ] RAII for threads
-- [ ] RAII for transactions
-- [ ] Non-throwing destructors
+- [x] Resource acquisition
+- [x] Resource ownership
+- [x] Scope-based cleanup
+- [x] Deterministic destruction
+- [x] Stack unwinding
+- [x] RAII for memory
+- [x] RAII for files
+- [x] RAII for mutexes
+- [x] RAII for threads
+- [x] RAII for transactions
+- [x] Non-throwing destructors
 
 #### 🧪 Practice
 
