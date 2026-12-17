@@ -944,20 +944,20 @@ Classify these types as copyable, move-only, immovable or Rule of Zero:
 #### 🧪 Practice
 
 **Create:**
-- [ ] ScopeTimer
-- [ ] FileGuard
-- [ ] MutexGuard
-- [ ] FlagResetGuard
+- [x] ScopeTimer
+- [x] FileGuard
+- [x] MutexGuard
+- [x] FlagResetGuard
 
 #### 🏁 Homework
 
 Create a TransactionGuard:
-- [ ] Begin transaction in constructor
-- [ ] Roll back in destructor
-- [ ] Allow explicit commit
-- [ ] Prevent copying
-- [ ] Support safe moving
-- [ ] Test early return and exceptions
+- [x] Begin transaction in constructor
+- [x] Roll back in destructor
+- [x] Allow explicit commit
+- [x] Prevent copying
+- [x] Support safe moving
+- [x] Test early return and exceptions
 
 </details>
 
@@ -968,15 +968,15 @@ Create a TransactionGuard:
 
 #### 📘 What to learn
 
-- [ ] Stack unwinding
-- [ ] Constructor exceptions
-- [ ] Partially constructed objects
-- [ ] Basic exception guarantee
-- [ ] Strong exception guarantee
-- [ ] No-throw guarantee
-- [ ] Commit-or-rollback
-- [ ] Copy-and-swap
-- [ ] Multiple-resource acquisition
+- [x] Stack unwinding
+- [x] Constructor exceptions
+- [x] Partially constructed objects
+- [x] Basic exception guarantee
+- [x] Strong exception guarantee
+- [x] No-throw guarantee
+- [x] Commit-or-rollback
+- [x] Copy-and-swap
+- [x] Multiple-resource acquisition
 
 #### 🧪 Practice
 
