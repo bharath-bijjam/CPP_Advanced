@@ -724,7 +724,7 @@ sequenceDiagram
     Source->>Destination: move constructor
     Destination->>Destination: take pointer and dimensions
     Destination->>Source: reset pointer to nullptr and sizes to zero
-    Note over Source,Destination: Destination owns the original array; source is empty
+    Note over Source,Destination: Destination owns the original array. The source is now empty.
 ```
 
 ### Move assignment — release, then take ownership
