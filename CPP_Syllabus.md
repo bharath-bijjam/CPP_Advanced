@@ -833,18 +833,18 @@ Create a move-only FileHandle:
 
 #### 🧪 Practice
 
-- [ ] Mark valid move operations noexcept
-- [ ] Implement swap
-- [ ] Compare throwing and non-throwing move types
+- [x] Mark valid move operations noexcept
+- [x] Implement swap
+- [x] Compare throwing and non-throwing move types
 
 #### 🏁 Homework
 
 Upgrade the Image class:
-- [ ] Add move construction
-- [ ] Add move assignment
-- [ ] Add non-throwing swap
-- [ ] Preserve deep-copy behavior
-- [ ] Maintain a valid empty moved-from state
+- [x] Add move construction
+- [x] Add move assignment
+- [x] Add non-throwing swap
+- [x] Preserve deep-copy behavior
+- [x] Maintain a valid empty moved-from state
 
 </details>
 
