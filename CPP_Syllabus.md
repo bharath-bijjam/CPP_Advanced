@@ -30,7 +30,7 @@ flowchart LR
 |---|---|---:|---|
 | **1** | OOP fundamentals — theory first | 10 modules | `10 / 10` |
 | **A** | Practical object-oriented programming | 10 modules | `10 / 10` |
-| **B** | Copy semantics, move semantics, and RAII | 10 modules | `0 / 10` |
+| **B** | Copy semantics, move semantics, and RAII | 10 modules | `09 / 10` |
 | **C** | Smart pointers and ownership | 11 modules | `0 / 11` |
 | **D** | Beginner, intermediate, and advanced projects | 3 levels + 1 major project | `0 / 4` |
 | **E** | Interview-level mastery | 4 modules | `0 / 4` |
