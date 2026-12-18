@@ -823,13 +823,13 @@ Create a move-only FileHandle:
 
 #### 📘 What to learn
 
-- [ ] Meaning of noexcept
-- [ ] Non-throwing move operations
-- [ ] Move versus copy fallback
-- [ ] Conditional noexcept
-- [ ] Non-throwing swap
-- [ ] Destructor exception rules
-- [ ] Why move operations should often be noexcept
+- [x] Meaning of noexcept
+- [x] Non-throwing move operations
+- [x] Move versus copy fallback
+- [x] Conditional noexcept
+- [x] Non-throwing swap
+- [x] Destructor exception rules
+- [x] Why move operations should often be noexcept
 
 #### 🧪 Practice
 
