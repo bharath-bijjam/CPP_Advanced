@@ -980,18 +980,18 @@ Create a TransactionGuard:
 
 #### 🧪 Practice
 
-- [ ] Acquire two resources and throw an exception
-- [ ] Compare manual cleanup with RAII cleanup
-- [ ] Test destruction during exception propagation
+- [x] Acquire two resources and throw an exception
+- [x] Compare manual cleanup with RAII cleanup
+- [x] Test destruction during exception propagation
 
 #### 🏁 Homework
 
 Create a ConfigurationUpdateGuard:
-- [ ] Preserve original configuration
-- [ ] Apply temporary modifications
-- [ ] Commit successful updates
-- [ ] Restore original values on failure
-- [ ] Provide strong exception safety
+- [x] Preserve original configuration
+- [x] Apply temporary modifications
+- [x] Commit successful updates
+- [x] Restore original values on failure
+- [x] Provide strong exception safety
 
 </details>
 
