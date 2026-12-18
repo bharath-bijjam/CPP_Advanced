@@ -23,11 +23,6 @@ public:
     }
 };
 
-
-// ======================================
-// TransactionGuard Class
-// ======================================
-
 class TransactionGuard
 {
 private:
